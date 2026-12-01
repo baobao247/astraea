@@ -20,6 +20,7 @@ test('Adversarial: Rejects duplicate fan picks and clarifier before 3 cards are 
   assert.equal(Engine.pickFanCard(session, -1), null, 'Negative fan index must return null');
   assert.equal(Engine.pickFanCard(session, 999), null, 'Out-of-bounds fan index must return null');
   assert.equal(Engine.drawClarifierCard(session, null), null, 'Cannot draw clarifier with only 1 card');
+  assert.equal(Engine.revealShadowCard(session), null, 'Cannot reveal shadow card with only 1 card');
 });
 
 test('Adversarial: Rejects invalid calendar dates and extreme birth years', () => {

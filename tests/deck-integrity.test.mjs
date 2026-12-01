@@ -38,6 +38,10 @@ test('Every card has complete non-empty Vietnamese copy and valid JPEG artwork o
     assert.ok(card.archetype && card.archetype.length > 5, `Missing archetype on ${card.id}`);
     assert.ok(card.symbolism && card.symbolism.length > 10, `Missing symbolism on ${card.id}`);
     assert.ok(['fire', 'water', 'air', 'earth'].includes(card.element), `Invalid element on ${card.id}`);
+    assert.ok(['blocked', 'internalized', 'imbalance', 'shadow'].includes(card.revLens), `Invalid revLens on ${card.id}`);
+    assert.ok(card.contexts && card.contexts.love.length > 15, `Missing love context on ${card.id}`);
+    assert.ok(card.contexts && card.contexts.work.length > 15, `Missing work context on ${card.id}`);
+    assert.ok(card.contexts && card.contexts.inner.length > 15, `Missing inner context on ${card.id}`);
 
     for (const side of ['upright', 'reversed']) {
       const m = card[side];

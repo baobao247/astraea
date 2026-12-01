@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#070911">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self';">
   <title>Astraea · Tarot — Không Gian Chiêm Nghiệm 78 Lá</title>
   <meta name="description" content="Trải bài Tarot cổ điển 78 lá Rider-Waite-Smith 1909 với hai nghi thức xào bốc và chia 3 tụ, lá bổ sung, chu kỳ mặt trăng và nhật ký chiêm nghiệm cục bộ.">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
@@ -244,6 +245,37 @@
           </div>
 
           <div id="library-grid" class="library-grid"></div>
+
+          <section class="accordion tarot-guide-accordion" aria-labelledby="guide-heading">
+            <h3 id="guide-heading" class="section-title" style="font-size:1.45rem;margin-bottom:0.8rem;">Cẩm Nang Đọc Tarot Tự Nhiên</h3>
+            <details>
+              <summary>Ẩn Chính (22 lá) &amp; Ẩn Phụ (56 lá) khác nhau ra sao?</summary>
+              <div class="accordion-body">
+                <p><strong>Ẩn Chính (Major Arcana, 0–XXI)</strong> kể về “Hành trình Kẻ Khờ” — những bước ngoặt trưởng thành, bài học tâm thức lớn hoặc dòng chảy mang tính dài hạn. Khi nhiều lá Ẩn Chính cùng xuất hiện, câu chuyện chạm tới chiều sâu giá trị sống chứ không chỉ là việc lặt vặt trong ngày.</p>
+                <p><strong>Ẩn Phụ (Minor Arcana, 56 lá)</strong> chia thành 4 bộ phản ánh đời sống thường nhật — nơi bạn có quyền chủ động điều chỉnh từng lựa chọn nhỏ mỗi ngày.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Tứ Nguyên Tố &amp; Cách 4 Bộ Bài Trò Chuyện Với Nhau</summary>
+              <div class="accordion-body">
+                <p><strong>Bộ Gậy (Lửa)</strong> nói về nhiệt huyết, ý chí và hành động. <strong>Bộ Cốc (Nước)</strong> nói về cảm xúc, tình cảm và trực giác. <strong>Bộ Kiếm (Khí)</strong> nói về lý trí, lời nói và sự minh bạch. <strong>Bộ Tiền (Đất)</strong> nói về công việc thực tế, sức khỏe và nền tảng vật chất.</p>
+                <p>Trong trải bài 3 lá, Lửa + Khí giúp nhau tăng tốc; Nước + Đất nuôi dưỡng nhau bền vững; còn Lửa gặp Nước hay Khí gặp Đất gợi ra điểm cọ xát cần dung hòa.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Nhịp Số Học (Át → 10) &amp; Lá Hoàng Gia (Page → King)</summary>
+              <div class="accordion-body">
+                <p><strong>Át (1)</strong> là hạt giống mới; <strong>2–3</strong> là lựa chọn và bước mở đầu; <strong>4</strong> là điểm neo; <strong>5</strong> là cọ xát để đổi mới; <strong>6</strong> là hồi phục; <strong>7–8</strong> là rà soát và chuyển động; <strong>9–10</strong> là chín muồi hoặc khép vòng sang trang.</p>
+                <p><strong>Lá Hoàng Gia (Thị Đồng, Kỵ Sĩ, Hoàng Hậu, Quốc Vương)</strong> có thể đại diện cho một người thật quanh bạn, hoặc chính một thái độ bạn đang mang (hoặc cần học thêm) trong lúc này.</p>
+              </div>
+            </details>
+            <details>
+              <summary>4 Lăng Kính Đọc Lá Ngược Không Bi Quan</summary>
+              <div class="accordion-body">
+                <p>Lá Ngược trong Tarot cổ điển hiếm khi là “điềm xấu”. Nó chỉ báo hiệu năng lượng của lá bài đang đi qua một trong bốn sắc thái: <strong>Chững nhịp / tắc nhẹ</strong>, <strong>Quay vào bên trong</strong> để tự xử lý, <strong>Lệch liều lượng (thừa hoặc thiếu)</strong>, hoặc <strong>Một góc khuất cần nhìn thẳng</strong> bằng sự dịu dàng.</p>
+              </div>
+            </details>
+          </section>
         </div>
       </section>
 
@@ -332,7 +364,7 @@
   </dialog>
 
   <div class="toast-region" aria-live="polite" aria-atomic="true">
-    <div id="toast-pill" class="toast-pill"></div>
+    <div id="toast-pill" class="toast-pill" role="status"></div>
   </div>
 
   <!-- Data Layer (78 Cards) -->
@@ -341,6 +373,7 @@
   <script src="js/data/minor-cups.js"></script>
   <script src="js/data/minor-swords.js"></script>
   <script src="js/data/minor-pentacles.js"></script>
+  <script src="js/data/card-contexts.js"></script>
   <script src="js/data/deck-registry.js"></script>
 
   <!-- Pure Engines -->
@@ -354,7 +387,8 @@
   <script src="js/keepsake-export.js"></script>
 
   <!-- UI Controllers -->
-  <script src="js/ui-reading.js"></script>
+  <script src="js/ui-card-view.js?v=0.2.0-beta.2"></script>
+  <script src="js/ui-reading.js?v=0.2.0-beta.2"></script>
   <script src="js/ui-utilities.js"></script>
   <script src="js/ui-library-journal.js"></script>
   <script src="js/app.js"></script>

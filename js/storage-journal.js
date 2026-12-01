@@ -75,6 +75,7 @@
     }
 
     var clarifier = raw.clarifier ? sanitizeCardRef(raw.clarifier, validDeckMap) : null;
+    var shadowCard = raw.shadowCard ? sanitizeCardRef(raw.shadowCard, validDeckMap) : null;
     var createdAt = typeof raw.createdAt === 'string' && !Number.isNaN(Date.parse(raw.createdAt))
       ? raw.createdAt
       : new Date().toISOString();
@@ -90,7 +91,8 @@
       note: cleanText(raw.note, MAX_TEXT_LEN),
       mood: cleanText(raw.mood, 40),
       cards: cards,
-      clarifier: clarifier
+      clarifier: clarifier,
+      shadowCard: shadowCard
     };
   }
 
@@ -138,7 +140,8 @@
       note: entryInput.note,
       mood: entryInput.mood,
       cards: entryInput.cards,
-      clarifier: entryInput.clarifier || null
+      clarifier: entryInput.clarifier || null,
+      shadowCard: entryInput.shadowCard || null
     }, deckMap);
 
     if (!entry) return null;
@@ -178,6 +181,7 @@
     for (var i = 0; i < entries.length; i++) {
       var list = entries[i].cards.slice();
       if (entries[i].clarifier) list.push(entries[i].clarifier);
+      if (entries[i].shadowCard) list.push(entries[i].shadowCard);
       for (var j = 0; j < list.length; j++) {
         var card = deckMap[list[j].id];
         if (!card) continue;

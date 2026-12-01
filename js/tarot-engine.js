@@ -9,9 +9,13 @@
     earth: 'Đất'
   };
 
-  /**
-   * Cryptographically unbiased random float in [0, 1).
-   */
+  var SUIT_DOMINANCE_NOTES = {
+    fire: 'Hơi ấm của Bộ Gậy (Lửa) chiếm ưu thế — nguồn động lực, thôi thúc hành động và sự sáng tạo đang lên cao; chỉ cần giữ nhịp đều để không vội vàng đốt cháy giai đoạn.',
+    water: 'Dòng chảy của Bộ Cốc (Nước) nổi bật — chuyện tình cảm, độ nhạy cảm và kết nối nội tâm đang dẫn dắt câu chuyện lúc này.',
+    air: 'Khí chất của Bộ Kiếm (Khí) đậm nét — đầu óc đang phân tích rất nhiều, cần sự minh bạch hoặc buông bớt suy diễn tự làm mệt.',
+    earth: 'Nền tảng của Bộ Tiền (Đất) chiếm ưu thế — trọng tâm đang đặt vào công việc thực tế, sức khỏe, tài chính và sự bền vững từng bước.'
+  };
+
   function secureRandomFloat() {
     var cryptoObj = root.crypto;
     if (cryptoObj && typeof cryptoObj.getRandomValues === 'function') {
@@ -22,9 +26,6 @@
     return Math.random();
   }
 
-  /**
-   * Unbiased integer in [0, maxExclusive) using rejection sampling.
-   */
   function secureRandomInt(maxExclusive, rng) {
     if (maxExclusive <= 1) return 0;
     if (typeof rng === 'function') {
@@ -44,9 +45,6 @@
     return Math.floor(Math.random() * maxExclusive);
   }
 
-  /**
-   * Fisher-Yates shuffle returning a new array without mutating input.
-   */
   function cryptoShuffle(deck, rng) {
     var copy = deck.slice();
     for (var i = copy.length - 1; i > 0; i--) {
@@ -56,6 +54,18 @@
       copy[j] = tmp;
     }
     return copy;
+  }
+
+  /**
+   * Physical Tarot deck cut: splits deck into two packets and swaps order.
+   */
+  function cutDeck(deck, cutFraction, rng) {
+    if (!Array.isArray(deck) || deck.length < 4) return deck ? deck.slice() : [];
+    var frac = typeof cutFraction === 'number' && !Number.isNaN(cutFraction)
+      ? Math.max(0.15, Math.min(0.85, cutFraction))
+      : (0.28 + (typeof rng === 'function' ? rng() : secureRandomFloat()) * 0.44);
+    var splitIdx = Math.max(1, Math.min(deck.length - 1, Math.floor(deck.length * frac)));
+    return deck.slice(splitIdx).concat(deck.slice(0, splitIdx));
   }
 
   function shouldReverse(allowReversed, rate, rng) {
@@ -75,9 +85,6 @@
     };
   }
 
-  /**
-   * Mode 1: Shuffle all 78 cards into a fan for manual 3-card intuition picking.
-   */
   function createFanSession(deck, spreadId, allowReversed, rng) {
     var shuffled = cryptoShuffle(deck, rng);
     var fanSlots = shuffled.map(function (card, idx) {
@@ -95,13 +102,11 @@
       fanSlots: fanSlots,
       drawn: [],
       clarifier: null,
+      shadowCard: null,
       remainingDeck: []
     };
   }
 
-  /**
-   * Pick 1 card from the 78-card fan (up to 3 unique cards).
-   */
   function pickFanCard(session, fanIndex) {
     if (!session || session.mode !== 'fan') return null;
     if (session.drawn.length >= 3) return null;
@@ -124,9 +129,6 @@
     return item;
   }
 
-  /**
-   * Mode 2: Shuffle and split into 3 completely disjoint 3-card piles + 69 remaining cards.
-   */
   function createPileSession(deck, spreadId, allowReversed, rng) {
     var shuffled = cryptoShuffle(deck, rng);
     var piles = [[], [], []];
@@ -144,6 +146,7 @@
       selectedPileIndex: null,
       drawn: [],
       clarifier: null,
+      shadowCard: null,
       remainingDeck: shuffled.slice(9)
     };
   }
@@ -160,18 +163,25 @@
     return session.drawn;
   }
 
-  /**
-   * Optional +1 Clarifier obeying the traditional One-Card Limit.
-   */
+  function collectUsedIds(session) {
+    var used = {};
+    for (var i = 0; i < session.drawn.length; i++) {
+      used[session.drawn[i].card.id] = true;
+    }
+    if (session.clarifier && session.clarifier.card) {
+      used[session.clarifier.card.id] = true;
+    }
+    if (session.shadowCard && session.shadowCard.card) {
+      used[session.shadowCard.card.id] = true;
+    }
+    return used;
+  }
+
   function drawClarifierCard(session, targetSlot, rng) {
     if (!session || session.drawn.length !== 3) return null;
     if (session.clarifier) return null;
 
-    var usedIds = {};
-    for (var i = 0; i < session.drawn.length; i++) {
-      usedIds[session.drawn[i].card.id] = true;
-    }
-
+    var usedIds = collectUsedIds(session);
     var pool = (session.remainingDeck || []).filter(function (card) {
       return !usedIds[card.id];
     });
@@ -193,8 +203,30 @@
   }
 
   /**
-   * Golden Dawn Elemental Dignities between two adjacent cards.
+   * Bottom-of-the-deck Shadow Card: unspoken subconscious anchor beneath the 3-card spread.
    */
+  function revealShadowCard(session, rng) {
+    if (!session || session.drawn.length !== 3) return null;
+    if (session.shadowCard) return null;
+
+    var usedIds = collectUsedIds(session);
+    var pool = (session.remainingDeck || []).filter(function (card) {
+      return !usedIds[card.id];
+    });
+    if (pool.length === 0) return null;
+
+    var bottomCard = pool[pool.length - 1];
+    var shadow = {
+      card: bottomCard,
+      isReversed: shouldReverse(session.allowReversed, 0.25, rng),
+      revealed: true,
+      isShadow: true
+    };
+    session.shadowCard = shadow;
+    session.remainingDeck = pool.slice(0, pool.length - 1);
+    return shadow;
+  }
+
   function getElementalDignity(el1, el2) {
     if (el1 === el2) {
       return {
@@ -239,17 +271,30 @@
     };
   }
 
-  function describeArcanaBalance(majorCount) {
+  function describeArcanaAndActs(drawnCards, majorCount) {
+    var base;
     if (majorCount === 3) {
-      return 'Cả ba lá đều thuộc Ẩn Chính — đây không chỉ là chuyện vụn vặt thường ngày, mà là một khúc chuyển lớn chạm tới bài học trưởng thành sâu bên trong bạn.';
+      base = 'Cả ba lá đều thuộc Ẩn Chính — đây không chỉ là chuyện vụn vặt thường ngày, mà là một khúc chuyển lớn chạm tới bài học trưởng thành sâu bên trong bạn.';
+    } else if (majorCount === 2) {
+      base = 'Hai lá Ẩn Chính cùng xuất hiện cho thấy bối cảnh này mang trọng lượng tinh thần rõ rệt, mời bạn lắng nghe trực giác nhiều hơn một chút.';
+    } else if (majorCount === 1) {
+      base = 'Một lá Ẩn Chính đứng làm trục neo giữa các lá Ẩn Phụ — có một chủ đề cốt lõi đang đi qua đời sống thường nhật của bạn.';
+    } else {
+      base = 'Cả ba lá đều thuộc Ẩn Phụ — mọi chuyển biến lúc này nằm khá gần tầm tay, phản ánh nhịp cảm xúc, suy nghĩ và thói quen hằng ngày mà bạn hoàn toàn có thể tự điều chỉnh.';
     }
-    if (majorCount === 2) {
-      return 'Hai lá Ẩn Chính cùng xuất hiện cho thấy bối cảnh này mang trọng lượng tinh thần rõ rệt, mời bạn lắng nghe trực giác nhiều hơn một chút.';
+
+    var acts = [];
+    for (var i = 0; i < 3; i++) {
+      var c = drawnCards[i].card;
+      if (c.arcana !== 'major') continue;
+      if (c.number <= 7 && acts.indexOf('Hồi I (Định hình bản thân)') === -1) acts.push('Hồi I (Định hình bản thân)');
+      else if (c.number >= 8 && c.number <= 14 && acts.indexOf('Hồi II (Soi sáng nội tâm)') === -1) acts.push('Hồi II (Soi sáng nội tâm)');
+      else if (c.number >= 15 && acts.indexOf('Hồi III (Chuyển hóa & Trọn vẹn)') === -1) acts.push('Hồi III (Chuyển hóa & Trọn vẹn)');
     }
-    if (majorCount === 1) {
-      return 'Một lá Ẩn Chính đứng làm trục neo giữa hai lá Ẩn Phụ — có một chủ đề cốt lõi đang đi qua đời sống thường nhật của bạn.';
+    if (acts.length > 0) {
+      base += ' Hành trình Kẻ Khờ đi qua ' + acts.join(' → ') + '.';
     }
-    return 'Cả ba lá đều thuộc Ẩn Phụ — mọi chuyển biến lúc này nằm khá gần tầm tay, phản ánh nhịp cảm xúc, suy nghĩ và thói quen hằng ngày mà bạn hoàn toàn có thể tự điều chỉnh.';
+    return base;
   }
 
   function describeOrientationFlow(reversedCount) {
@@ -265,29 +310,33 @@
     return 'Cả ba lá đều quay ngược không phải điềm xấu, mà là lời nhắc dịu dàng rằng phần lớn câu chuyện lúc này đang diễn ra trong thế giới nội tâm cần được chăm sóc trước.';
   }
 
-  function detectNumerologyEcho(drawnCards) {
+  function buildNumerologyAndCourtNote(drawnCards) {
     var nums = {};
-    var courts = 0;
-    for (var i = 0; i < drawnCards.length; i++) {
+    var courts = [];
+    var aces = 0;
+    for (var i = 0; i < 3; i++) {
       var card = drawnCards[i].card;
-      if (card.arcana === 'minor' && card.number >= 11) courts++;
-      var key = card.arcana === 'minor' ? String(card.number) : '';
-      if (key) nums[key] = (nums[key] || 0) + 1;
+      if (card.arcana === 'minor') {
+        if (card.number === 1) aces++;
+        if (card.number >= 11) courts.push(card.nameVi);
+        else nums[card.number] = (nums[card.number] || 0) + 1;
+      }
     }
+    var parts = [];
     var repeated = Object.keys(nums).filter(function (k) { return nums[k] >= 2; });
     if (repeated.length > 0) {
-      return 'Sự lặp lại của con số ' + repeated.join(', ') + ' nhấn mạnh một nhịp bài học đang gõ cửa nhiều lần để bạn chú ý hơn.';
+      parts.push('Sự lặp lại của số ' + repeated.join(', ') + ' nhấn mạnh một nhịp bài học đang gõ cửa nhiều lần để bạn chú ý hơn.');
     }
-    if (courts >= 2) {
-      return 'Nhiều lá Hoàng Gia cùng xuất hiện phản ánh các vai trò, khí chất con người hoặc cách bạn đang đứng vững trong ứng xử.';
+    if (aces >= 2) {
+      parts.push('Nhiều lá Át xuất hiện báo hiệu nhiều hạt giống khởi đầu mới cùng lúc — hãy chọn mầm ưu tiên nhất để ươm trước.');
     }
-    return '';
+    if (courts.length >= 1) {
+      parts.push('Sự hiện diện của Lá Hoàng Gia (' + courts.join(', ') + ') có thể đại diện cho một người thật quanh bạn, hoặc chính khí chất bạn đang cần thể hiện.');
+    }
+    return parts.join(' ');
   }
 
-  /**
-   * Synthesize 3 main cards (+ optional clarifier) using authentic Tarot traditions.
-   */
-  function synthesizeThreeCards(drawnCards, spread, clarifier) {
+  function synthesizeThreeCards(drawnCards, spread, clarifier, shadowCard) {
     if (!drawnCards || drawnCards.length < 3) return null;
 
     var counts = { fire: 0, water: 0, air: 0, earth: 0 };
@@ -310,35 +359,28 @@
     var d12 = getElementalDignity(drawnCards[0].card.element, drawnCards[1].card.element);
     var d23 = getElementalDignity(drawnCards[1].card.element, drawnCards[2].card.element);
 
-    var pos0 = spread.positions[0].label;
-    var pos1 = spread.positions[1].label;
-    var pos2 = spread.positions[2].label;
-
     var c0 = drawnCards[0];
     var c1 = drawnCards[1];
     var c2 = drawnCards[2];
-
-    var meaning0 = c0.isReversed ? c0.card.reversed : c0.card.upright;
-    var meaning1 = c1.isReversed ? c1.card.reversed : c1.card.upright;
-    var meaning2 = c2.isReversed ? c2.card.reversed : c2.card.upright;
+    var m0 = c0.isReversed ? c0.card.reversed : c0.card.upright;
+    var m1 = c1.isReversed ? c1.card.reversed : c1.card.upright;
+    var m2 = c2.isReversed ? c2.card.reversed : c2.card.upright;
 
     var triadFlow = [
-      'Khởi đi từ ' + pos0 + ' với lá ' + c0.card.nameVi + (c0.isReversed ? ' (Ngược)' : '') +
-        ', dòng chảy mang sắc thái ' + meaning0.keywords.slice(0, 2).join(', ').toLowerCase() + '.',
-      'Bước sang ' + pos1 + ', lá ' + c1.card.nameVi + (c1.isReversed ? ' (Ngược)' : '') +
-        ' đặt trọng tâm vào ' + meaning1.keywords.slice(0, 2).join(' và ').toLowerCase() +
-        ' (' + d12.label + ').',
-      'Và khi hướng về ' + pos2 + ', lá ' + c2.card.nameVi + (c2.isReversed ? ' (Ngược)' : '') +
-        ' mở ra dư âm ' + meaning2.keywords.slice(0, 2).join(', ').toLowerCase() +
-        ' (' + d23.label + ').'
+      'Khởi đi từ ' + spread.positions[0].label + ' với lá ' + c0.card.nameVi + (c0.isReversed ? ' (Ngược)' : '') +
+        ', dòng chảy mang sắc thái ' + m0.keywords.slice(0, 2).join(', ').toLowerCase() + '.',
+      'Bước sang ' + spread.positions[1].label + ', lá ' + c1.card.nameVi + (c1.isReversed ? ' (Ngược)' : '') +
+        ' đặt trọng tâm vào ' + m1.keywords.slice(0, 2).join(' và ').toLowerCase() + ' (' + d12.label + ').',
+      'Và hướng về ' + spread.positions[2].label + ', lá ' + c2.card.nameVi + (c2.isReversed ? ' (Ngược)' : '') +
+        ' mở ra dư âm ' + m2.keywords.slice(0, 2).join(', ').toLowerCase() + ' (' + d23.label + ').'
     ].join(' ');
 
-    var dominantNote = 'Nguyên tố nổi bật nhất trong trải bài là ' + ELEMENT_NAMES[dominantEl] +
-      (counts[dominantEl] >= 2 ? ' (' + counts[dominantEl] + '/3 lá)' : '') +
-      '.';
+    var dominanceText = counts[dominantEl] >= 2
+      ? SUIT_DOMINANCE_NOTES[dominantEl]
+      : ('Các nguyên tố phân bổ cân bằng quanh ' + ELEMENT_NAMES[dominantEl] + '.');
     var missingNote = missingEls.length > 0 && missingEls.length <= 2
-      ? ' Khoảng vắng của nguyên tố ' + missingEls.map(function (e) { return ELEMENT_NAMES[e]; }).join(' và ') +
-        ' gợi ý bạn có thể mượn thêm chút chất liệu này để cân bằng hơn.'
+      ? ' Khoảng vắng của ' + missingEls.map(function (e) { return ELEMENT_NAMES[e]; }).join(' và ') +
+        ' gợi ý bạn có thể mượn thêm chất liệu này để giữ thế cân bằng.'
       : '';
 
     var closingWhisper = 'Giữ nhịp nhẹ giữa ' + c0.card.nameVi + ' và ' + c2.card.nameVi +
@@ -351,12 +393,19 @@
         var target = drawnCards[clarifier.targetSlot];
         var dTarget = getElementalDignity(target.card.element, clarifier.card.element);
         clarifierNote = 'Lá bổ sung ' + clarifier.card.nameVi + (clarifier.isReversed ? ' (Ngược)' : '') +
-          ' soi gần hơn vào vị trí "' + spread.positions[clarifier.targetSlot].label + '" (' + target.card.nameVi +
+          ' soi gần hơn vào "' + spread.positions[clarifier.targetSlot].label + '" (' + target.card.nameVi +
           '): ' + clMeaning.summary + ' (' + dTarget.label + ').';
       } else {
         clarifierNote = 'Lá thông điệp bổ sung ' + clarifier.card.nameVi + (clarifier.isReversed ? ' (Ngược)' : '') +
           ' khép lại trải bài bằng lời nhắc: ' + clMeaning.summary;
       }
+    }
+
+    var shadowNote = '';
+    if (shadowCard && shadowCard.card) {
+      var shMeaning = shadowCard.isReversed ? shadowCard.card.reversed : shadowCard.card.upright;
+      shadowNote = 'Lá Đáy Bộ Bài — ' + shadowCard.card.nameVi + (shadowCard.isReversed ? ' (Ngược)' : '') +
+        ' — cho thấy dòng chảy nền âm thầm bên dưới trải bài: ' + shMeaning.summary;
     }
 
     return {
@@ -367,27 +416,62 @@
       missingElements: missingEls,
       dignity12: d12,
       dignity23: d23,
-      arcanaInsight: describeArcanaBalance(majorCount),
-      elementalInsight: dominantNote + ' ' + d12.description + ' ' + d23.description + missingNote,
+      arcanaInsight: describeArcanaAndActs(drawnCards, majorCount),
+      elementalInsight: dominanceText + ' ' + d12.description + ' ' + d23.description + missingNote,
       orientationInsight: describeOrientationFlow(reversedCount),
-      numerologyEcho: detectNumerologyEcho(drawnCards),
+      numerologyEcho: buildNumerologyAndCourtNote(drawnCards),
       triadFlow: triadFlow,
       closingWhisper: closingWhisper,
-      clarifierNote: clarifierNote
+      clarifierNote: clarifierNote,
+      shadowNote: shadowNote
     };
+  }
+
+  function formatPlainTextSummary(payload) {
+    if (!payload || !payload.drawn || payload.drawn.length < 3) return '';
+    var lines = [
+      'ASTRAEA · TAROT — ' + (payload.spreadName || 'Trải Bài 3 Lá'),
+      'Ngày: ' + (payload.dateLabel || '') + (payload.moonName ? ' · ' + payload.moonName : '')
+    ];
+    if (payload.intention) {
+      lines.push('Ý niệm: "' + payload.intention + '"');
+    }
+    lines.push('');
+    payload.drawn.forEach(function (item, idx) {
+      var pos = payload.positions && payload.positions[idx] ? payload.positions[idx].label : ('Lá ' + (idx + 1));
+      var m = item.isReversed ? item.card.reversed : item.card.upright;
+      lines.push((idx + 1) + '. [' + pos + '] ' + item.card.nameVi + (item.isReversed ? ' (Ngược)' : ' (Xuôi)') + ' — ' + m.summary);
+    });
+    if (payload.clarifier && payload.clarifier.card) {
+      var cm = payload.clarifier.isReversed ? payload.clarifier.card.reversed : payload.clarifier.card.upright;
+      lines.push('+1 Lá bổ sung: ' + payload.clarifier.card.nameVi + (payload.clarifier.isReversed ? ' (Ngược)' : ' (Xuôi)') + ' — ' + cm.summary);
+    }
+    if (payload.shadowCard && payload.shadowCard.card) {
+      var sm = payload.shadowCard.isReversed ? payload.shadowCard.card.reversed : payload.shadowCard.card.upright;
+      lines.push('Lá đáy bộ bài (Năng lượng nền): ' + payload.shadowCard.card.nameVi + (payload.shadowCard.isReversed ? ' (Ngược)' : ' (Xuôi)') + ' — ' + sm.summary);
+    }
+    if (payload.synthesis) {
+      lines.push('');
+      lines.push('Mạch chung: ' + payload.synthesis.triadFlow);
+      lines.push('Lời nhắn đọng lại: “' + payload.synthesis.closingWhisper + '”');
+    }
+    return lines.join('\n');
   }
 
   var engine = {
     ELEMENT_NAMES: ELEMENT_NAMES,
     cryptoShuffle: cryptoShuffle,
+    cutDeck: cutDeck,
     shouldReverse: shouldReverse,
     createFanSession: createFanSession,
     pickFanCard: pickFanCard,
     createPileSession: createPileSession,
     selectPile: selectPile,
     drawClarifierCard: drawClarifierCard,
+    revealShadowCard: revealShadowCard,
     getElementalDignity: getElementalDignity,
-    synthesizeThreeCards: synthesizeThreeCards
+    synthesizeThreeCards: synthesizeThreeCards,
+    formatPlainTextSummary: formatPlainTextSummary
   };
 
   app.Engine = engine;

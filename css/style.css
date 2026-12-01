@@ -495,6 +495,51 @@ button {
   background: linear-gradient(180deg, rgba(212, 175, 106, 0.09), rgba(11, 15, 27, 0.78));
 }
 
+.meaning-card.is-shadow {
+  border-color: rgba(165, 174, 194, 0.42);
+  background: linear-gradient(180deg, rgba(23, 32, 56, 0.72), rgba(7, 9, 17, 0.88));
+}
+
+.reversal-lens-note {
+  margin: 0;
+  padding: 0.42rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(214, 140, 127, 0.28);
+  background: rgba(214, 140, 127, 0.08);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.context-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.15rem;
+}
+
+.ctx-pill-btn {
+  min-height: 32px;
+  padding: 0.2rem 0.62rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 500;
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.ctx-pill-btn:hover {
+  border-color: var(--border-hairline);
+  color: var(--text-primary);
+}
+
+.ctx-pill-btn[aria-pressed="true"] {
+  border-color: var(--accent-gold);
+  background: rgba(212, 175, 106, 0.14);
+  color: var(--accent-gold-bright);
+}
+
 .meaning-pos-tag {
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -917,6 +962,87 @@ button {
 .lib-card-meta {
   font-size: 0.74rem;
   color: var(--text-muted);
+}
+
+/* Native <details> Tarot Mini-Guide Accordion (Modern Web Guidance) */
+.tarot-guide-accordion {
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.tarot-guide-accordion details {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+  overflow: hidden;
+}
+
+.tarot-guide-accordion summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 46px;
+  padding: var(--space-3) var(--space-4);
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.tarot-guide-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.tarot-guide-accordion summary::before {
+  content: "";
+  inline-size: 0.85em;
+  block-size: 0.85em;
+  flex-shrink: 0;
+  background-color: var(--accent-gold);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+  rotate: -90deg;
+}
+
+.tarot-guide-accordion details[open] > summary::before {
+  rotate: 0deg;
+}
+
+.tarot-guide-accordion summary:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tarot-guide-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.tarot-guide-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+.tarot-guide-accordion .accordion-body {
+  padding: 0 var(--space-4) var(--space-4);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.tarot-guide-accordion .accordion-body p {
+  margin: 0.35rem 0 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tarot-guide-accordion summary::before {
+    transition: rotate 0.2s var(--ease-celestial);
+  }
+  .tarot-guide-accordion details::details-content {
+    transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out, display 0.28s ease-in-out;
+    transition-behavior: allow-discrete;
+  }
 }
 
 /* Tab 4: Journal */

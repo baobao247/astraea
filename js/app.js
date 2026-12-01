@@ -60,13 +60,7 @@
 
         var artCol = el('div');
         var artBox = el('div', 'inspector-art' + (flippedView ? ' is-reversed' : ''));
-        var img = document.createElement('img');
-        img.src = card.image;
-        img.alt = card.nameVi;
-        img.width = 500;
-        img.height = 838;
-        img.setAttribute('fetchpriority', 'high');
-        artBox.appendChild(img);
+        artBox.appendChild(app.UICardView.createResilientCardImg(card, { highPriority: true }));
         artCol.appendChild(artBox);
 
         var rotBtn = el('button', 'btn btn-ghost', flippedView ? 'Xem tranh chiều xuôi' : 'Xem chiều ngược');
@@ -107,6 +101,19 @@
           block.appendChild(el('p', 'meaning-question', sec.data.reflection));
           textCol.appendChild(block);
         });
+
+        if (card.contexts && (card.contexts.love || card.contexts.work || card.contexts.inner)) {
+          var ctxBlock = el('div', 'synthesis-block');
+          ctxBlock.appendChild(el('h4', '', 'Ứng Dụng Theo Tình Huống'));
+          if (card.contexts.love) ctxBlock.appendChild(el('p', '', '• Tình cảm: ' + card.contexts.love));
+          if (card.contexts.work) ctxBlock.appendChild(el('p', '', '• Công việc: ' + card.contexts.work));
+          if (card.contexts.inner) ctxBlock.appendChild(el('p', '', '• Nội tâm: ' + card.contexts.inner));
+          if (app.REVERSAL_LENSES && card.revLens && app.REVERSAL_LENSES[card.revLens]) {
+            var rl = app.REVERSAL_LENSES[card.revLens];
+            ctxBlock.appendChild(el('p', 'reversal-lens-note', 'Lăng kính khi ngược: ' + rl.label + ' — ' + rl.hint));
+          }
+          textCol.appendChild(ctxBlock);
+        }
 
         layout.appendChild(textCol);
         bodyEl.appendChild(layout);

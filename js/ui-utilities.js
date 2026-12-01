@@ -116,14 +116,7 @@
 
       var box = el('div', 'mini-card-result');
       var thumb = el('div', 'mini-card-thumb' + (daily.isReversed ? ' is-reversed' : ''));
-      var img = document.createElement('img');
-      img.src = daily.card.image;
-      img.alt = daily.card.nameVi;
-      img.width = 500;
-      img.height = 838;
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      thumb.appendChild(img);
+      thumb.appendChild(app.UICardView.createResilientCardImg(daily.card, { lazy: true }));
       box.appendChild(thumb);
 
       var info = el('div', '');
@@ -228,14 +221,7 @@
 
     var thumb = el('div', 'mini-card-thumb');
     thumb.style.width = '78px';
-    var img = document.createElement('img');
-    img.src = card.image;
-    img.alt = card.nameVi;
-    img.width = 500;
-    img.height = 838;
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    thumb.appendChild(img);
+    thumb.appendChild(app.UICardView.createResilientCardImg(card, { lazy: true }));
     inner.appendChild(thumb);
 
     var txt = el('div');
@@ -336,12 +322,7 @@
 
       var box = el('div', 'mini-card-result');
       var thumb = el('div', 'mini-card-thumb' + (isReversed ? ' is-reversed' : ''));
-      var img = document.createElement('img');
-      img.src = card.image;
-      img.alt = card.nameVi;
-      img.width = 500;
-      img.height = 838;
-      thumb.appendChild(img);
+      thumb.appendChild(app.UICardView.createResilientCardImg(card, { highPriority: true }));
       box.appendChild(thumb);
 
       var info = el('div');

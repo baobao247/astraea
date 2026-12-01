@@ -138,7 +138,7 @@
         ctx.fillText(item.isReversed ? 'Lá Ngược' : 'Lá Xuôi', x + cardW / 2, cardY + cardH + 68);
       }
 
-      var cursorY = 825;
+      var cursorY = 820;
       if (payload.clarifier && payload.clarifier.card) {
         ctx.fillStyle = '#edd6a4';
         ctx.font = '600 22px sans-serif';
@@ -148,7 +148,19 @@
           w / 2,
           cursorY
         );
-        cursorY += 54;
+        cursorY += 42;
+      }
+
+      if (payload.shadowCard && payload.shadowCard.card) {
+        ctx.fillStyle = '#a5aec2';
+        ctx.font = '500 21px sans-serif';
+        ctx.fillText(
+          'Lá Đáy Bộ Bài (Nền ẩn): ' + payload.shadowCard.card.nameVi +
+          (payload.shadowCard.isReversed ? ' (Ngược)' : ' (Xuôi)'),
+          w / 2,
+          cursorY
+        );
+        cursorY += 46;
       }
 
       if (payload.intention) {

@@ -378,6 +378,14 @@
   color: var(--accent-gold-bright);
 }
 
+.is-shadow-slot .tarot-face {
+  border-color: rgba(165, 174, 194, 0.52);
+}
+
+.tarot-face-front img.is-fallback-art {
+  opacity: 0.85;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tarot-card-flipper {
     transition-duration: 240ms;

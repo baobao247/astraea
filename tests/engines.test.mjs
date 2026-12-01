@@ -40,6 +40,19 @@ test('Mode 1 (Fan Draw) picks 3 unique cards and enforces One-Card Clarifier lim
   assert.equal(cl.targetSlot, 1);
   assert.ok(!ids.has(cl.card.id), 'Clarifier must not duplicate any main card');
   assert.equal(Engine.drawClarifierCard(session, 0), null, 'Second clarifier must be rejected');
+
+  const shadow = Engine.revealShadowCard(session);
+  assert.ok(shadow);
+  assert.ok(!ids.has(shadow.card.id), 'Shadow card must not duplicate main cards');
+  assert.notEqual(shadow.card.id, cl.card.id, 'Shadow card must not duplicate clarifier');
+  assert.equal(Engine.revealShadowCard(session), null, 'Second shadow card must be rejected');
+});
+
+test('cutDeck preserves all 78 cards cleanly without loss or duplicates', () => {
+  const cut = Engine.cutDeck(DECK, 0.42);
+  assert.equal(cut.length, 78);
+  assert.equal(new Set(cut.map((c) => c.id)).size, 78);
+  assert.notEqual(cut[0].id, DECK[0].id);
 });
 
 test('Mode 2 (3 Piles) splits into 3 disjoint piles (9 unique cards) + valid Clarifier', () => {
@@ -72,15 +85,30 @@ test('synthesizeThreeCards produces complete Elemental Dignities and synthesis a
     { card: DECK[36], isReversed: false } // Ace of Cups (Minor, Water)
   ];
   const clarifier = { card: DECK[64], isReversed: false, targetSlot: 1 }; // Ace of Pentacles (Earth)
+  const shadowCard = { card: DECK[18], isReversed: true }; // The Moon
 
-  const syn = Engine.synthesizeThreeCards(drawn, spread, clarifier);
+  const syn = Engine.synthesizeThreeCards(drawn, spread, clarifier, shadowCard);
   assert.equal(syn.majorCount, 1);
   assert.equal(syn.reversedCount, 1);
   assert.equal(syn.dignity12.type, 'friendly-active'); // Air + Fire
   assert.equal(syn.dignity23.type, 'tension'); // Fire + Water
   assert.ok(syn.triadFlow.includes(DECK[0].nameVi));
   assert.ok(syn.clarifierNote.includes(DECK[64].nameVi));
+  assert.ok(syn.shadowNote.includes(DECK[18].nameVi));
   assert.ok(syn.closingWhisper.length > 20);
+
+  const plain = Engine.formatPlainTextSummary({
+    spreadName: spread.name,
+    positions: spread.positions,
+    dateLabel: '01/12/2026',
+    moonName: 'Trăng Tròn',
+    drawn,
+    clarifier,
+    shadowCard,
+    synthesis: syn
+  });
+  assert.ok(plain.includes(DECK[0].nameVi));
+  assert.ok(plain.includes(DECK[18].nameVi));
 });
 
 test('getMoonPhase matches astronomical New Moon and Full Moon reference points', () => {

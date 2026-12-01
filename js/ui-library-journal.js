@@ -67,14 +67,7 @@
         btn.type = 'button';
 
         var imgWrap = el('div', 'lib-card-img-wrap');
-        var img = document.createElement('img');
-        img.src = card.image;
-        img.alt = card.nameVi + ' (' + card.nameEn + ')';
-        img.width = 500;
-        img.height = 838;
-        img.loading = 'lazy';
-        img.decoding = 'async';
-        imgWrap.appendChild(img);
+        imgWrap.appendChild(app.UICardView.createResilientCardImg(card, { lazy: true }));
         btn.appendChild(imgWrap);
 
         btn.appendChild(el('span', 'lib-card-name', card.nameVi));
@@ -184,6 +177,15 @@
             clPill.type = 'button';
             clPill.addEventListener('click', function () { deps.openInspector(clCard, entry.clarifier.isReversed); });
             cardsRow.appendChild(clPill);
+          }
+        }
+        if (entry.shadowCard) {
+          var shCard = app.getCardById(entry.shadowCard.id);
+          if (shCard) {
+            var shPill = el('button', 'journal-card-pill', 'Đáy bộ bài: ' + shCard.nameVi + (entry.shadowCard.isReversed ? ' (Ngược)' : ''));
+            shPill.type = 'button';
+            shPill.addEventListener('click', function () { deps.openInspector(shCard, entry.shadowCard.isReversed); });
+            cardsRow.appendChild(shPill);
           }
         }
         item.appendChild(cardsRow);
