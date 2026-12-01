@@ -1,0 +1,17 @@
+{
+  "name": "Astraea · Tarot Sanctuary",
+  "short_name": "Astraea Tarot",
+  "description": "Không gian trải bài Tarot cổ điển 78 lá Rider-Waite-Smith với nghi thức xào bốc, chia 3 tụ và nhật ký chiêm nghiệm cục bộ.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#060810",
+  "theme_color": "#070911",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

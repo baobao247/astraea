@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070911">
+  <title>Astraea · Tarot — Không Gian Chiêm Nghiệm 78 Lá</title>
+  <meta name="description" content="Trải bài Tarot cổ điển 78 lá Rider-Waite-Smith 1909 với hai nghi thức xào bốc và chia 3 tụ, lá bổ sung, chu kỳ mặt trăng và nhật ký chiêm nghiệm cục bộ.">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cards.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Đi tới nội dung chính</a>
+  <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-cluster">
+        <a href="../in4/index.html" class="hub-back" title="Quay về trang tổng hợp in4">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          <span>in4</span>
+        </a>
+        <div class="brand-mark">
+          <img src="assets/icon.svg" alt="" width="34" height="34" aria-hidden="true">
+          <div class="brand-title-wrap">
+            <h1 class="brand-title">Astraea · Tarot</h1>
+            <span class="beta-badge">Local Beta</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar-actions">
+        <button type="button" id="btn-toggle-motion" class="icon-pill-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6"/><path d="M14 9v6"/></svg>
+          <span id="motion-btn-label">Dừng bầu trời sao</span>
+        </button>
+
+        <button type="button" id="btn-toggle-sound" class="icon-pill-btn" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <span id="sound-btn-label">Âm thanh: Tắt</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="main-tabs" role="tablist" aria-label="Khu vực chính">
+      <button type="button" class="tab-btn" id="tab-reading" role="tab" aria-selected="true" aria-controls="panel-reading" data-tab="reading">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="12" height="18" rx="2"/><path d="M16 7h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9"/></svg>
+        <span>Trải Bài</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-utilities" role="tab" aria-selected="false" aria-controls="panel-utilities" data-tab="utilities" tabindex="-1">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <span>Tiện Ích Vũ Trụ</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-library" role="tab" aria-selected="false" aria-controls="panel-library" data-tab="library" tabindex="-1">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span>Thư Viện 78 Lá</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-journal" role="tab" aria-selected="false" aria-controls="panel-journal" data-tab="journal" tabindex="-1">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Nhật Ký</span>
+      </button>
+    </nav>
+
+    <main id="main-content">
+      <!-- PANEL 1: TAROT READING -->
+      <section id="panel-reading" class="tab-panel" role="tabpanel" aria-labelledby="tab-reading">
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Nghi Thức Ba Lá · 78 Lá Rider-Waite-Smith</p>
+              <h2 class="section-title">Lắng nghe khoảng lặng trước khi mở bài</h2>
+              <p class="section-sub">Chọn bối cảnh trải bài và nghi thức bạn thấy thuận lòng hôm nay. Các thông điệp giữ ở độ mở vừa đủ để bạn tự soi chiếu vào nhịp sống của mình.</p>
+            </div>
+            <button type="button" class="btn btn-ghost" id="btn-quick-breath">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span>Tĩnh tâm 30 giây</span>
+            </button>
+          </div>
+
+          <div class="ritual-grid">
+            <div class="field-group">
+              <label class="field-label" for="spread-select">Chủ đề trải bài 3 lá</label>
+              <select id="spread-select" class="input-control"></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="intention-input">Ý niệm hoặc câu hỏi mở (không bắt buộc, chỉ lưu máy bạn)</label>
+              <input id="intention-input" type="text" class="input-control" maxlength="200" placeholder="Ví dụ: Điều gì đang cần mình nhìn rõ hơn trong tuần này?">
+            </div>
+          </div>
+
+          <div class="mode-switch" role="group" aria-label="Chọn cách rút bài">
+            <button type="button" class="mode-card-btn" id="mode-btn-fan" data-mode="fan" aria-pressed="true">
+              <span class="mode-card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l4-10 5 2-4 10Z"/><path d="M9 17l4-11 5 2-4 11Z"/><path d="M15 17l3-9 4 2-3 9Z"/></svg>
+                <span>Cách 1 · Xào bài &amp; Tự bốc 3 lá</span>
+              </span>
+              <span class="mode-card-desc">Xào trọn bộ 78 lá, trải quạt úp để bạn dùng trực giác tự tay chọn 3 lá.</span>
+            </button>
+
+            <button type="button" class="mode-card-btn" id="mode-btn-piles" data-mode="piles" aria-pressed="false">
+              <span class="mode-card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="5" height="14" rx="1"/><rect x="9.5" y="5" width="5" height="14" rx="1"/><rect x="16" y="5" width="5" height="14" rx="1"/></svg>
+                <span>Cách 2 · Chia 3 tụ bài &amp; Chọn 1 tụ</span>
+              </span>
+              <span class="mode-card-desc">Xào bài rồi chia thành 3 tụ tách biệt (Bắc Đẩu · Trăng Non · Tinh Vân) để bạn chọn tụ gọi tên mình.</span>
+            </button>
+          </div>
+
+          <div class="ritual-options-row">
+            <label class="toggle-chip">
+              <input type="checkbox" id="toggle-reversed" checked>
+              <span>Cho phép Lá Ngược (~25%)</span>
+            </label>
+
+            <div class="ritual-cta-row">
+              <button type="button" class="btn btn-primary" id="btn-start-shuffle">Xào bài &amp; Bắt đầu</button>
+              <button type="button" class="btn btn-ghost" id="btn-reset-reading" hidden>Trải ván mới</button>
+            </div>
+          </div>
+
+          <div id="reading-stage" class="reading-stage" hidden></div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: COSMIC UTILITIES -->
+      <section id="panel-utilities" class="tab-panel" role="tabpanel" aria-labelledby="tab-utilities" hidden>
+        <div class="utilities-grid">
+          <article class="panel util-card">
+            <div>
+              <p class="eyebrow">Năng Lượng Ngày Mới</p>
+              <h2 class="section-title">Lá Bài Hôm Nay</h2>
+              <p class="section-sub">Một lá bài neo lại như tấm gương dịu dàng cho cả ngày của bạn.</p>
+            </div>
+            <div id="daily-card-mount"></div>
+          </article>
+
+          <article class="panel util-card">
+            <div>
+              <p class="eyebrow">Thiên Văn Thực Tế</p>
+              <h2 class="section-title">Chu Kỳ Mặt Trăng</h2>
+              <p class="section-sub">Tính theo chu kỳ giao hội thiên văn thực tại để cảm nhận nhịp thủy triều tinh thần.</p>
+            </div>
+            <div id="moon-phase-mount"></div>
+          </article>
+
+          <article class="panel util-card">
+            <div>
+              <p class="eyebrow">Số Học Tarot</p>
+              <h2 class="section-title">Lá Bản Mệnh &amp; Năm Cá Nhân</h2>
+              <p class="section-sub">Khám phá lá Ẩn Chính đồng hành trọn đời và lá chủ đề của năm hiện tại theo ngày sinh.</p>
+            </div>
+            <form id="birth-card-form" class="birth-form" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="birth-day">Ngày</label>
+                <input id="birth-day" type="number" min="1" max="31" class="input-control" placeholder="15" required>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="birth-month">Tháng</label>
+                <input id="birth-month" type="number" min="1" max="12" class="input-control" placeholder="8" required>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="birth-year">Năm</label>
+                <input id="birth-year" type="number" min="1900" max="2100" class="input-control" placeholder="2001" required>
+              </div>
+              <button type="submit" class="btn btn-primary">Tra cứu</button>
+            </form>
+            <div id="birth-card-result" aria-live="polite"></div>
+          </article>
+
+          <article class="panel util-card">
+            <div>
+              <p class="eyebrow">Thả Lỏng Tâm Trí</p>
+              <h2 class="section-title">Nhịp Thở Ánh Trăng (4–4–6)</h2>
+              <p class="section-sub">Hít vào 4 giây, giữ 4 giây, thở ra 6 giây để làm dịu hệ thần kinh trước khi chạm vào bài.</p>
+            </div>
+            <div id="breathing-mount" class="breath-stage">
+              <div class="breath-orb-ring">
+                <div id="breath-orb" class="breath-orb" aria-hidden="true"></div>
+              </div>
+              <div class="breath-status" aria-live="polite">
+                <p id="breath-phase-label" class="breath-phase-name">Sẵn sàng lắng xuống</p>
+                <p id="breath-timer-label" class="breath-counter">Chu kỳ 4s · 4s · 6s</p>
+              </div>
+              <div class="ritual-cta-row">
+                <button type="button" class="btn btn-primary" id="btn-breath-toggle">Bắt đầu thở</button>
+                <button type="button" class="btn btn-ghost" id="btn-breath-reset">Đặt lại</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel util-card is-wide">
+            <div class="section-head" style="margin-bottom:0;">
+              <div>
+                <p class="eyebrow">Ngã Rẽ Trong Ngày</p>
+                <h2 class="section-title">Thông Điệp Nhanh Một Lá</h2>
+                <p class="section-sub">Khi cần một tín hiệu định hướng nhanh: Thuận Dòng, Chậm Lại hay Nhìn Sâu Hơn.</p>
+              </div>
+              <button type="button" class="btn btn-primary" id="btn-crossroads-draw">Rút 1 lá định hướng</button>
+            </div>
+            <div id="crossroads-mount" aria-live="polite"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PANEL 3: 78-CARD LIBRARY -->
+      <section id="panel-library" class="tab-panel" role="tabpanel" aria-labelledby="tab-library" hidden>
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Bộ Sưu Tập Đầy Đủ 78 Lá</p>
+              <h2 class="section-title">Thư Viện Rider-Waite-Smith 1909</h2>
+              <p class="section-sub">Chạm vào từng lá để ngắm trọn tranh gốc, biểu tượng học và ý nghĩa xuôi/ngược.</p>
+            </div>
+            <span id="library-count-label" class="beta-badge">78 lá</span>
+          </div>
+
+          <div class="library-toolbar">
+            <label class="sr-only" for="lib-search">Tìm kiếm lá bài</label>
+            <input id="lib-search" type="search" class="input-control library-search" placeholder="Tìm tên lá, từ khóa hoặc biểu tượng (ví dụ: Mặt Trăng, Star, hy vọng)...">
+            <label class="sr-only" for="lib-suit-filter">Lọc theo bộ bài</label>
+            <select id="lib-suit-filter" class="input-control">
+              <option value="all">Tất cả bộ (78)</option>
+              <option value="major">Ẩn Chính (22)</option>
+              <option value="wands">Bộ Gậy · Lửa (14)</option>
+              <option value="cups">Bộ Cốc · Nước (14)</option>
+              <option value="swords">Bộ Kiếm · Khí (14)</option>
+              <option value="pentacles">Bộ Tiền · Đất (14)</option>
+            </select>
+            <label class="sr-only" for="lib-element-filter">Lọc theo nguyên tố</label>
+            <select id="lib-element-filter" class="input-control">
+              <option value="all">Mọi nguyên tố</option>
+              <option value="fire">Nguyên tố Lửa</option>
+              <option value="water">Nguyên tố Nước</option>
+              <option value="air">Nguyên tố Khí</option>
+              <option value="earth">Nguyên tố Đất</option>
+            </select>
+          </div>
+
+          <div id="library-grid" class="library-grid"></div>
+        </div>
+      </section>
+
+      <!-- PANEL 4: JOURNAL -->
+      <section id="panel-journal" class="tab-panel" role="tabpanel" aria-labelledby="tab-journal" hidden>
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Lưu Trữ Cục Bộ · Riêng Tư 100%</p>
+              <h2 class="section-title">Nhật Ký Chiêm Nghiệm</h2>
+              <p class="section-sub">Toàn bộ trải bài và suy ngẫm được lưu ngay trên trình duyệt của bạn, không gửi đi đâu.</p>
+            </div>
+            <div class="ritual-cta-row">
+              <button type="button" class="btn btn-ghost" id="btn-export-json">Xuất JSON</button>
+              <label class="btn btn-ghost" for="input-import-json">
+                <span>Nhập JSON</span>
+                <input id="input-import-json" type="file" accept="application/json,.json" class="sr-only">
+              </label>
+            </div>
+          </div>
+
+          <div id="journal-stats" class="journal-stats-bar"></div>
+          <div id="journal-list" class="journal-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Astraea · Tarot (Local Beta) · Tranh gốc Rider-Waite-Smith 1909 (Public Domain) · Dành cho sự lắng nghe nội tâm, không thay thế quyết định chuyên môn.</p>
+    </footer>
+  </div>
+
+  <!-- Native Modal Dialog: Card Inspector -->
+  <dialog id="card-inspector-dialog" closedby="any" aria-labelledby="inspector-title">
+    <div class="dialog-head">
+      <h1 id="inspector-title" class="dialog-title">Chi tiết lá bài</h1>
+      <form method="dialog">
+        <button type="submit" value="close" class="btn btn-ghost" aria-label="Đóng hộp thoại">Đóng</button>
+      </form>
+    </div>
+    <div id="inspector-body" class="dialog-body"></div>
+  </dialog>
+
+  <!-- Native Modal Dialog: Save Reading to Journal -->
+  <dialog id="save-journal-dialog" closedby="any" aria-labelledby="save-dialog-title">
+    <div class="dialog-head">
+      <h1 id="save-dialog-title" class="dialog-title">Lưu vào Nhật Ký Chiêm Nghiệm</h1>
+      <form method="dialog">
+        <button type="submit" value="cancel" class="btn btn-ghost" aria-label="Hủy lưu">Đóng</button>
+      </form>
+    </div>
+    <form id="save-journal-form" method="dialog" class="dialog-body">
+      <div class="field-group" style="margin-bottom:1rem;">
+        <label class="field-label" for="journal-mood-select">Tâm trạng lúc này</label>
+        <select id="journal-mood-select" class="input-control">
+          <option value="Lắng dịu">Lắng dịu</option>
+          <option value="Sáng rõ hơn">Sáng rõ hơn</option>
+          <option value="Băn khoăn nhẹ">Băn khoăn nhẹ</option>
+          <option value="Hy vọng">Hy vọng</option>
+          <option value="Chậm lại">Chậm lại</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="journal-note-input">Ghi chú cảm nhận của riêng bạn</label>
+        <textarea id="journal-note-input" rows="4" maxlength="800" class="input-control" placeholder="Khoảnh khắc này có điều gì chạm vào bạn?"></textarea>
+      </div>
+      <div class="dialog-footer" style="padding-left:0;padding-right:0;padding-bottom:0;margin-top:1.25rem;">
+        <button type="submit" value="cancel" class="btn btn-ghost">Hủy</button>
+        <button type="submit" value="save" class="btn btn-primary" autofocus>Lưu lại</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Native Modal Dialog: Confirm Delete -->
+  <dialog id="confirm-delete-dialog" closedby="closerequest" aria-labelledby="confirm-del-title">
+    <div class="dialog-head">
+      <h1 id="confirm-del-title" class="dialog-title">Xóa bản ghi nhật ký?</h1>
+    </div>
+    <div class="dialog-body">
+      <p style="margin:0;color:var(--text-secondary);">Bản ghi trải bài này sẽ được xóa khỏi bộ nhớ trình duyệt. Thao tác này không thể hoàn tác nếu bạn chưa xuất sao lưu JSON.</p>
+    </div>
+    <form method="dialog" class="dialog-footer">
+      <button type="submit" value="cancel" class="btn btn-ghost" autofocus>Giữ lại</button>
+      <button type="submit" value="confirm" class="btn btn-danger">Xóa bản ghi</button>
+    </form>
+  </dialog>
+
+  <div class="toast-region" aria-live="polite" aria-atomic="true">
+    <div id="toast-pill" class="toast-pill"></div>
+  </div>
+
+  <!-- Data Layer (78 Cards) -->
+  <script src="js/data/major-arcana.js"></script>
+  <script src="js/data/minor-wands.js"></script>
+  <script src="js/data/minor-cups.js"></script>
+  <script src="js/data/minor-swords.js"></script>
+  <script src="js/data/minor-pentacles.js"></script>
+  <script src="js/data/deck-registry.js"></script>
+
+  <!-- Pure Engines -->
+  <script src="js/tarot-engine.js"></script>
+  <script src="js/cosmic-utils.js"></script>
+  <script src="js/storage-journal.js"></script>
+
+  <!-- Atmosphere & Export -->
+  <script src="js/cosmos-canvas.js"></script>
+  <script src="js/sound-ambient.js"></script>
+  <script src="js/keepsake-export.js"></script>
+
+  <!-- UI Controllers -->
+  <script src="js/ui-reading.js"></script>
+  <script src="js/ui-utilities.js"></script>
+  <script src="js/ui-library-journal.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

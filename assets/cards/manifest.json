@@ -1,0 +1,396 @@
+{
+  "source": "Wikimedia Commons — Rider-Waite-Smith 1909 (Public Domain, Pam-A)",
+  "count": 78,
+  "cards": {
+    "maj-00": {
+      "file": "maj-00.jpg",
+      "wikimediaTitle": "File:RWS Tarot 00 Fool.jpg",
+      "bytes": 193050
+    },
+    "maj-01": {
+      "file": "maj-01.jpg",
+      "wikimediaTitle": "File:RWS Tarot 01 Magician.jpg",
+      "bytes": 196885
+    },
+    "maj-02": {
+      "file": "maj-02.jpg",
+      "wikimediaTitle": "File:RWS Tarot 02 High Priestess.jpg",
+      "bytes": 216167
+    },
+    "maj-03": {
+      "file": "maj-03.jpg",
+      "wikimediaTitle": "File:RWS Tarot 03 Empress.jpg",
+      "bytes": 230812
+    },
+    "maj-04": {
+      "file": "maj-04.jpg",
+      "wikimediaTitle": "File:RWS Tarot 04 Emperor.jpg",
+      "bytes": 224698
+    },
+    "maj-05": {
+      "file": "maj-05.jpg",
+      "wikimediaTitle": "File:RWS Tarot 05 Hierophant.jpg",
+      "bytes": 224436
+    },
+    "maj-06": {
+      "file": "maj-06.jpg",
+      "wikimediaTitle": "File:RWS Tarot 06 Lovers.jpg",
+      "bytes": 237250
+    },
+    "maj-07": {
+      "file": "maj-07.jpg",
+      "wikimediaTitle": "File:RWS Tarot 07 Chariot.jpg",
+      "bytes": 215565
+    },
+    "maj-08": {
+      "file": "maj-08.jpg",
+      "wikimediaTitle": "File:RWS Tarot 08 Strength.jpg",
+      "bytes": 189423
+    },
+    "maj-09": {
+      "file": "maj-09.jpg",
+      "wikimediaTitle": "File:RWS Tarot 09 Hermit.jpg",
+      "bytes": 169272
+    },
+    "maj-10": {
+      "file": "maj-10.jpg",
+      "wikimediaTitle": "File:RWS Tarot 10 Wheel of Fortune.jpg",
+      "bytes": 224996
+    },
+    "maj-11": {
+      "file": "maj-11.jpg",
+      "wikimediaTitle": "File:RWS Tarot 11 Justice.jpg",
+      "bytes": 221208
+    },
+    "maj-12": {
+      "file": "maj-12.jpg",
+      "wikimediaTitle": "File:RWS Tarot 12 Hanged Man.jpg",
+      "bytes": 218713
+    },
+    "maj-13": {
+      "file": "maj-13.jpg",
+      "wikimediaTitle": "File:RWS Tarot 13 Death.jpg",
+      "bytes": 226404
+    },
+    "maj-14": {
+      "file": "maj-14.jpg",
+      "wikimediaTitle": "File:RWS Tarot 14 Temperance.jpg",
+      "bytes": 237437
+    },
+    "maj-15": {
+      "file": "maj-15.jpg",
+      "wikimediaTitle": "File:RWS Tarot 15 Devil.jpg",
+      "bytes": 199334
+    },
+    "maj-16": {
+      "file": "maj-16.jpg",
+      "wikimediaTitle": "File:RWS Tarot 16 Tower.jpg",
+      "bytes": 194129
+    },
+    "maj-17": {
+      "file": "maj-17.jpg",
+      "wikimediaTitle": "File:RWS Tarot 17 Star.jpg",
+      "bytes": 203239
+    },
+    "maj-18": {
+      "file": "maj-18.jpg",
+      "wikimediaTitle": "File:RWS Tarot 18 Moon.jpg",
+      "bytes": 206251
+    },
+    "maj-19": {
+      "file": "maj-19.jpg",
+      "wikimediaTitle": "File:RWS Tarot 19 Sun.jpg",
+      "bytes": 231495
+    },
+    "maj-20": {
+      "file": "maj-20.jpg",
+      "wikimediaTitle": "File:RWS Tarot 20 Judgement.jpg",
+      "bytes": 227111
+    },
+    "maj-21": {
+      "file": "maj-21.jpg",
+      "wikimediaTitle": "File:RWS Tarot 21 World.jpg",
+      "bytes": 225056
+    },
+    "wands-01": {
+      "file": "wands-01.jpg",
+      "wikimediaTitle": "File:Wands01.jpg",
+      "bytes": 205043
+    },
+    "wands-02": {
+      "file": "wands-02.jpg",
+      "wikimediaTitle": "File:Wands02.jpg",
+      "bytes": 199883
+    },
+    "wands-03": {
+      "file": "wands-03.jpg",
+      "wikimediaTitle": "File:Wands03.jpg",
+      "bytes": 216735
+    },
+    "wands-04": {
+      "file": "wands-04.jpg",
+      "wikimediaTitle": "File:Wands04.jpg",
+      "bytes": 194506
+    },
+    "wands-05": {
+      "file": "wands-05.jpg",
+      "wikimediaTitle": "File:Wands05.jpg",
+      "bytes": 201272
+    },
+    "wands-06": {
+      "file": "wands-06.jpg",
+      "wikimediaTitle": "File:Wands06.jpg",
+      "bytes": 209218
+    },
+    "wands-07": {
+      "file": "wands-07.jpg",
+      "wikimediaTitle": "File:Wands07.jpg",
+      "bytes": 180292
+    },
+    "wands-08": {
+      "file": "wands-08.jpg",
+      "wikimediaTitle": "File:Wands08.jpg",
+      "bytes": 182285
+    },
+    "wands-09": {
+      "file": "wands-09.jpg",
+      "wikimediaTitle": "File:Wands09.jpg",
+      "bytes": 211487
+    },
+    "wands-10": {
+      "file": "wands-10.jpg",
+      "wikimediaTitle": "File:Wands10.jpg",
+      "bytes": 193788
+    },
+    "wands-11": {
+      "file": "wands-11.jpg",
+      "wikimediaTitle": "File:Wands11.jpg",
+      "bytes": 220849
+    },
+    "wands-12": {
+      "file": "wands-12.jpg",
+      "wikimediaTitle": "File:Wands12.jpg",
+      "bytes": 230753
+    },
+    "wands-13": {
+      "file": "wands-13.jpg",
+      "wikimediaTitle": "File:Wands13.jpg",
+      "bytes": 232349
+    },
+    "wands-14": {
+      "file": "wands-14.jpg",
+      "wikimediaTitle": "File:Wands14.jpg",
+      "bytes": 239068
+    },
+    "cups-01": {
+      "file": "cups-01.jpg",
+      "wikimediaTitle": "File:Cups01.jpg",
+      "bytes": 217611
+    },
+    "cups-02": {
+      "file": "cups-02.jpg",
+      "wikimediaTitle": "File:Cups02.jpg",
+      "bytes": 212739
+    },
+    "cups-03": {
+      "file": "cups-03.jpg",
+      "wikimediaTitle": "File:Cups03.jpg",
+      "bytes": 216485
+    },
+    "cups-04": {
+      "file": "cups-04.jpg",
+      "wikimediaTitle": "File:Cups04.jpg",
+      "bytes": 192511
+    },
+    "cups-05": {
+      "file": "cups-05.jpg",
+      "wikimediaTitle": "File:Cups05.jpg",
+      "bytes": 157955
+    },
+    "cups-06": {
+      "file": "cups-06.jpg",
+      "wikimediaTitle": "File:Cups06.jpg",
+      "bytes": 234157
+    },
+    "cups-07": {
+      "file": "cups-07.jpg",
+      "wikimediaTitle": "File:Cups07.jpg",
+      "bytes": 198850
+    },
+    "cups-08": {
+      "file": "cups-08.jpg",
+      "wikimediaTitle": "File:Cups08.jpg",
+      "bytes": 193071
+    },
+    "cups-09": {
+      "file": "cups-09.jpg",
+      "wikimediaTitle": "File:Cups09.jpg",
+      "bytes": 203306
+    },
+    "cups-10": {
+      "file": "cups-10.jpg",
+      "wikimediaTitle": "File:Cups10.jpg",
+      "bytes": 220629
+    },
+    "cups-11": {
+      "file": "cups-11.jpg",
+      "wikimediaTitle": "File:Cups11.jpg",
+      "bytes": 218697
+    },
+    "cups-12": {
+      "file": "cups-12.jpg",
+      "wikimediaTitle": "File:Cups12.jpg",
+      "bytes": 215802
+    },
+    "cups-13": {
+      "file": "cups-13.jpg",
+      "wikimediaTitle": "File:Cups13.jpg",
+      "bytes": 212676
+    },
+    "cups-14": {
+      "file": "cups-14.jpg",
+      "wikimediaTitle": "File:Cups14.jpg",
+      "bytes": 215109
+    },
+    "swords-01": {
+      "file": "swords-01.jpg",
+      "wikimediaTitle": "File:Swords01.jpg",
+      "bytes": 203757
+    },
+    "swords-02": {
+      "file": "swords-02.jpg",
+      "wikimediaTitle": "File:Swords02.jpg",
+      "bytes": 185948
+    },
+    "swords-03": {
+      "file": "swords-03.jpg",
+      "wikimediaTitle": "File:Swords03.jpg",
+      "bytes": 174111
+    },
+    "swords-04": {
+      "file": "swords-04.jpg",
+      "wikimediaTitle": "File:Swords04.jpg",
+      "bytes": 202879
+    },
+    "swords-05": {
+      "file": "swords-05.jpg",
+      "wikimediaTitle": "File:Swords05.jpg",
+      "bytes": 210904
+    },
+    "swords-06": {
+      "file": "swords-06.jpg",
+      "wikimediaTitle": "File:Swords06.jpg",
+      "bytes": 214196
+    },
+    "swords-07": {
+      "file": "swords-07.jpg",
+      "wikimediaTitle": "File:Swords07.jpg",
+      "bytes": 184363
+    },
+    "swords-08": {
+      "file": "swords-08.jpg",
+      "wikimediaTitle": "File:Swords08.jpg",
+      "bytes": 211597
+    },
+    "swords-09": {
+      "file": "swords-09.jpg",
+      "wikimediaTitle": "File:Swords09.jpg",
+      "bytes": 191475
+    },
+    "swords-10": {
+      "file": "swords-10.jpg",
+      "wikimediaTitle": "File:Swords10.jpg",
+      "bytes": 179841
+    },
+    "swords-11": {
+      "file": "swords-11.jpg",
+      "wikimediaTitle": "File:Swords11.jpg",
+      "bytes": 208923
+    },
+    "swords-12": {
+      "file": "swords-12.jpg",
+      "wikimediaTitle": "File:Swords12.jpg",
+      "bytes": 211801
+    },
+    "swords-13": {
+      "file": "swords-13.jpg",
+      "wikimediaTitle": "File:Swords13.jpg",
+      "bytes": 197969
+    },
+    "swords-14": {
+      "file": "swords-14.jpg",
+      "wikimediaTitle": "File:Swords14.jpg",
+      "bytes": 219725
+    },
+    "pentacles-01": {
+      "file": "pentacles-01.jpg",
+      "wikimediaTitle": "File:Pents01.jpg",
+      "bytes": 207702
+    },
+    "pentacles-02": {
+      "file": "pentacles-02.jpg",
+      "wikimediaTitle": "File:Pents02.jpg",
+      "bytes": 207821
+    },
+    "pentacles-03": {
+      "file": "pentacles-03.jpg",
+      "wikimediaTitle": "File:Pents03.jpg",
+      "bytes": 218102
+    },
+    "pentacles-04": {
+      "file": "pentacles-04.jpg",
+      "wikimediaTitle": "File:Pents04.jpg",
+      "bytes": 190113
+    },
+    "pentacles-05": {
+      "file": "pentacles-05.jpg",
+      "wikimediaTitle": "File:Pents05.jpg",
+      "bytes": 230552
+    },
+    "pentacles-06": {
+      "file": "pentacles-06.jpg",
+      "wikimediaTitle": "File:Pents06.jpg",
+      "bytes": 205098
+    },
+    "pentacles-07": {
+      "file": "pentacles-07.jpg",
+      "wikimediaTitle": "File:Pents07.jpg",
+      "bytes": 221971
+    },
+    "pentacles-08": {
+      "file": "pentacles-08.jpg",
+      "wikimediaTitle": "File:Pents08.jpg",
+      "bytes": 206718
+    },
+    "pentacles-09": {
+      "file": "pentacles-09.jpg",
+      "wikimediaTitle": "File:Pents09.jpg",
+      "bytes": 210535
+    },
+    "pentacles-10": {
+      "file": "pentacles-10.jpg",
+      "wikimediaTitle": "File:Pents10.jpg",
+      "bytes": 235937
+    },
+    "pentacles-11": {
+      "file": "pentacles-11.jpg",
+      "wikimediaTitle": "File:Pents11.jpg",
+      "bytes": 180113
+    },
+    "pentacles-12": {
+      "file": "pentacles-12.jpg",
+      "wikimediaTitle": "File:Pents12.jpg",
+      "bytes": 173159
+    },
+    "pentacles-13": {
+      "file": "pentacles-13.jpg",
+      "wikimediaTitle": "File:Pents13.jpg",
+      "bytes": 241546
+    },
+    "pentacles-14": {
+      "file": "pentacles-14.jpg",
+      "wikimediaTitle": "File:Pents14.jpg",
+      "bytes": 212948
+    }
+  }
+}

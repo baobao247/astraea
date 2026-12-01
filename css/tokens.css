@@ -1,0 +1,92 @@
+/* ==========================================================================
+   Astraea · Tarot — Three-Tier Design Tokens
+   Primitive -> Semantic -> Component
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* 1. Primitive Palette */
+  --p-obsidian-950: #060810;
+  --p-obsidian-900: #0b0f1b;
+  --p-indigo-850: #11172a;
+  --p-indigo-800: #172038;
+  --p-indigo-750: #1f2a47;
+
+  --p-brass-300: #edd6a4;
+  --p-brass-400: #d4af6a;
+  --p-brass-500: #b28d49;
+  --p-brass-700: #6b5328;
+
+  --p-parchment-100: #f4eee2;
+  --p-parchment-200: #ddd4c3;
+  --p-silver-400: #a5aec2;
+  --p-silver-500: #7f89a0;
+
+  --p-terracotta-400: #d68c7f;
+  --p-fire-400: #d9885b;
+  --p-water-400: #6ea4c8;
+  --p-air-400: #b9c2d9;
+  --p-earth-400: #7ea886;
+  --p-danger-400: #df6b6b;
+
+  /* 2. Semantic Tokens */
+  --bg-cosmos: var(--p-obsidian-950);
+  --bg-nebula-top: var(--p-obsidian-900);
+  --surface-panel: rgba(17, 23, 42, 0.78);
+  --surface-elevated: rgba(23, 32, 56, 0.88);
+  --surface-muted: rgba(11, 15, 27, 0.68);
+  --surface-hover: rgba(31, 42, 71, 0.82);
+
+  --text-primary: var(--p-parchment-100);
+  --text-secondary: var(--p-parchment-200);
+  --text-muted: var(--p-silver-400);
+  --text-subtle: var(--p-silver-500);
+
+  --accent-gold: var(--p-brass-400);
+  --accent-gold-bright: var(--p-brass-300);
+  --accent-gold-dim: var(--p-brass-500);
+  --accent-reversed: var(--p-terracotta-400);
+
+  --border-hairline: rgba(212, 175, 106, 0.22);
+  --border-subtle: rgba(165, 174, 194, 0.16);
+  --border-strong: rgba(237, 214, 164, 0.52);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing Scale (4px / 8px rhythm) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Radii & Elevation */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow-panel: 0 18px 48px rgba(2, 4, 10, 0.55);
+  --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.62);
+
+  /* Motion Tokens */
+  --ease-celestial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-flip: cubic-bezier(0.26, 0.84, 0.34, 1);
+  --dur-fast: 180ms;
+  --dur-med: 320ms;
+  --dur-flip: 720ms;
+
+  /* 3. Component Tokens */
+  --btn-primary-bg: linear-gradient(135deg, #d8b572 0%, #b58d46 100%);
+  --btn-primary-text: #100d07;
+  --card-frame-border: rgba(212, 175, 106, 0.42);
+  --card-aspect: 500 / 838;
+  --focus-ring: 0 0 0 2px var(--bg-cosmos), 0 0 0 4px var(--accent-gold-bright);
+}
