@@ -85,8 +85,8 @@
     };
   }
 
-  function createFanSession(deck, spreadId, allowReversed, rng) {
-    var shuffled = cryptoShuffle(deck, rng);
+  function createFanSession(deck, spreadId, allowReversed, rng, preserveOrder) {
+    var shuffled = preserveOrder ? deck.slice() : cryptoShuffle(deck, rng);
     var fanSlots = shuffled.map(function (card, idx) {
       return {
         fanIndex: idx,
@@ -129,8 +129,8 @@
     return item;
   }
 
-  function createPileSession(deck, spreadId, allowReversed, rng) {
-    var shuffled = cryptoShuffle(deck, rng);
+  function createPileSession(deck, spreadId, allowReversed, rng, preserveOrder) {
+    var shuffled = preserveOrder ? deck.slice() : cryptoShuffle(deck, rng);
     var piles = [[], [], []];
     for (var p = 0; p < 3; p++) {
       for (var c = 0; c < 3; c++) {

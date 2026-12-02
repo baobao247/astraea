@@ -6,8 +6,34 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#070911">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self';">
-  <title>Astraea · Tarot — Không Gian Chiêm Nghiệm 78 Lá</title>
-  <meta name="description" content="Trải bài Tarot cổ điển 78 lá Rider-Waite-Smith 1909 với hai nghi thức xào bốc và chia 3 tụ, lá bổ sung, chu kỳ mặt trăng và nhật ký chiêm nghiệm cục bộ.">
+  <title>Astraea — Không Gian Tarot 78 Lá</title>
+  <meta name="description" content="Astraea: Trải bài Tarot cổ điển 78 lá Rider-Waite-Smith 1909 với hai nghi thức xào cắt &amp; chia 3 tụ, lá đáy bộ bài, chu kỳ mặt trăng và nhật ký chiêm nghiệm cục bộ.">
+  <meta name="author" content="Dương Gia Bảo (bari0xit)">
+  <link rel="canonical" href="https://baobao247.github.io/astraea/">
+
+  <meta property="og:title" content="Astraea — Không Gian Tarot 78 Lá">
+  <meta property="og:description" content="Trải bài Tarot cổ điển 78 lá Rider-Waite-Smith 1909, giải nghĩa đa ngữ cảnh, chu kỳ mặt trăng thiên văn và nhật ký chiêm nghiệm riêng tư 100%.">
+  <meta property="og:url" content="https://baobao247.github.io/astraea/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="Astraea">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Astraea — Không Gian Tarot 78 Lá">
+  <meta name="twitter:description" content="Không gian chiêm nghiệm Tarot cổ điển 78 lá Rider-Waite-Smith 1909 &amp; tiện ích thiên văn.">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Astraea",
+      "url": "https://baobao247.github.io/astraea/",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "vi",
+      "description": "Ứng dụng web chiêm nghiệm Tarot 78 lá Rider-Waite-Smith 1909 với nghi thức xào cắt, chia 3 tụ, lá bổ sung, lá đáy bộ bài và nhật ký cục bộ."
+    }
+  </script>
+
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,20 +50,25 @@
   <div class="app-shell">
     <header class="top-bar">
       <div class="brand-cluster">
-        <a href="../in4/index.html" class="hub-back" title="Quay về trang tổng hợp in4">
+        <a id="hub-back-link" href="../in4/index.html" class="hub-back" title="Quay về trang tổng hợp in4">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
           <span>in4</span>
         </a>
         <div class="brand-mark">
           <img src="assets/icon.svg" alt="" width="34" height="34" aria-hidden="true">
           <div class="brand-title-wrap">
-            <h1 class="brand-title">Astraea · Tarot</h1>
-            <span class="beta-badge">Local Beta</span>
+            <h1 class="brand-title">Astraea</h1>
+            <span id="header-moon-pill" class="header-moon-pill" title="Pha mặt trăng hôm nay">Tarot 78 Lá</span>
           </div>
         </div>
       </div>
 
       <div class="toolbar-actions">
+        <button type="button" id="btn-toggle-text-size" class="icon-pill-btn" aria-pressed="false" title="Đổi cỡ chữ dễ đọc hơn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+          <span id="text-size-label">Cỡ chữ: Vừa</span>
+        </button>
+
         <button type="button" id="btn-toggle-motion" class="icon-pill-btn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6"/><path d="M14 9v6"/></svg>
           <span id="motion-btn-label">Dừng bầu trời sao</span>
@@ -102,7 +133,7 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l4-10 5 2-4 10Z"/><path d="M9 17l4-11 5 2-4 11Z"/><path d="M15 17l3-9 4 2-3 9Z"/></svg>
                 <span>Cách 1 · Xào bài &amp; Tự bốc 3 lá</span>
               </span>
-              <span class="mode-card-desc">Xào trọn bộ 78 lá, trải quạt úp để bạn dùng trực giác tự tay chọn 3 lá.</span>
+              <span class="mode-card-desc">Xào trộn bộ 78 lá, trải quạt úp để bạn dùng trực giác tự tay chọn 3 lá.</span>
             </button>
 
             <button type="button" class="mode-card-btn" id="mode-btn-piles" data-mode="piles" aria-pressed="false">
@@ -197,7 +228,7 @@
           </article>
 
           <article class="panel util-card is-wide">
-            <div class="section-head" style="margin-bottom:0;">
+            <div class="section-head section-head--flush">
               <div>
                 <p class="eyebrow">Ngã Rẽ Trong Ngày</p>
                 <h2 class="section-title">Thông Điệp Nhanh Một Lá</h2>
@@ -217,9 +248,9 @@
             <div>
               <p class="eyebrow">Bộ Sưu Tập Đầy Đủ 78 Lá</p>
               <h2 class="section-title">Thư Viện Rider-Waite-Smith 1909</h2>
-              <p class="section-sub">Chạm vào từng lá để ngắm trọn tranh gốc, biểu tượng học và ý nghĩa xuôi/ngược.</p>
+              <p class="section-sub">Chạm vào từng lá để ngắm trọn tranh gốc, biểu tượng học và ý nghĩa xuôi/ngược theo từng khía cạnh.</p>
             </div>
-            <span id="library-count-label" class="beta-badge">78 lá</span>
+            <span id="library-count-label" class="count-pill">78 lá</span>
           </div>
 
           <div class="library-toolbar">
@@ -247,7 +278,7 @@
           <div id="library-grid" class="library-grid"></div>
 
           <section class="accordion tarot-guide-accordion" aria-labelledby="guide-heading">
-            <h3 id="guide-heading" class="section-title" style="font-size:1.45rem;margin-bottom:0.8rem;">Cẩm Nang Đọc Tarot Tự Nhiên</h3>
+            <h3 id="guide-heading" class="section-title guide-heading">Cẩm Nang Đọc Tarot Tự Nhiên</h3>
             <details>
               <summary>Ẩn Chính (22 lá) &amp; Ẩn Phụ (56 lá) khác nhau ra sao?</summary>
               <div class="accordion-body">
@@ -297,6 +328,11 @@
             </div>
           </div>
 
+          <div class="journal-toolbar">
+            <label class="sr-only" for="journal-search">Tìm kiếm trong nhật ký</label>
+            <input id="journal-search" type="search" class="input-control library-search" placeholder="Tìm theo tên lá bài, ý niệm, tâm trạng hoặc ghi chú...">
+          </div>
+
           <div id="journal-stats" class="journal-stats-bar"></div>
           <div id="journal-list" class="journal-list"></div>
         </div>
@@ -304,7 +340,7 @@
     </main>
 
     <footer class="site-footer">
-      <p>Astraea · Tarot (Local Beta) · Tranh gốc Rider-Waite-Smith 1909 (Public Domain) · Dành cho sự lắng nghe nội tâm, không thay thế quyết định chuyên môn.</p>
+      <p>Astraea · Không gian chiêm nghiệm Tarot 78 lá Rider-Waite-Smith 1909 (Public Domain) · Dành cho sự lắng nghe nội tâm.</p>
     </footer>
   </div>
 
@@ -328,7 +364,7 @@
       </form>
     </div>
     <form id="save-journal-form" method="dialog" class="dialog-body">
-      <div class="field-group" style="margin-bottom:1rem;">
+      <div class="field-group dialog-field-gap">
         <label class="field-label" for="journal-mood-select">Tâm trạng lúc này</label>
         <select id="journal-mood-select" class="input-control">
           <option value="Lắng dịu">Lắng dịu</option>
@@ -342,7 +378,7 @@
         <label class="field-label" for="journal-note-input">Ghi chú cảm nhận của riêng bạn</label>
         <textarea id="journal-note-input" rows="4" maxlength="800" class="input-control" placeholder="Khoảnh khắc này có điều gì chạm vào bạn?"></textarea>
       </div>
-      <div class="dialog-footer" style="padding-left:0;padding-right:0;padding-bottom:0;margin-top:1.25rem;">
+      <div class="dialog-footer dialog-actions-flush">
         <button type="submit" value="cancel" class="btn btn-ghost">Hủy</button>
         <button type="submit" value="save" class="btn btn-primary" autofocus>Lưu lại</button>
       </div>
@@ -355,7 +391,7 @@
       <h1 id="confirm-del-title" class="dialog-title">Xóa bản ghi nhật ký?</h1>
     </div>
     <div class="dialog-body">
-      <p style="margin:0;color:var(--text-secondary);">Bản ghi trải bài này sẽ được xóa khỏi bộ nhớ trình duyệt. Thao tác này không thể hoàn tác nếu bạn chưa xuất sao lưu JSON.</p>
+      <p class="confirm-copy">Bản ghi trải bài này sẽ được xóa khỏi bộ nhớ trình duyệt. Thao tác này không thể hoàn tác nếu bạn chưa xuất sao lưu JSON.</p>
     </div>
     <form method="dialog" class="dialog-footer">
       <button type="submit" value="cancel" class="btn btn-ghost" autofocus>Giữ lại</button>
@@ -387,8 +423,8 @@
   <script src="js/keepsake-export.js"></script>
 
   <!-- UI Controllers -->
-  <script src="js/ui-card-view.js?v=0.2.0-beta.2"></script>
-  <script src="js/ui-reading.js?v=0.2.0-beta.2"></script>
+  <script src="js/ui-card-view.js"></script>
+  <script src="js/ui-reading.js"></script>
   <script src="js/ui-utilities.js"></script>
   <script src="js/ui-library-journal.js"></script>
   <script src="js/app.js"></script>

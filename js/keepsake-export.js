@@ -72,7 +72,7 @@
 
   function renderKeepsakeCanvas(payload, withImages) {
     var w = 1080;
-    var h = 1520;
+    var h = 1680;
     var canvas = document.createElement('canvas');
     canvas.width = w;
     canvas.height = h;
@@ -190,19 +190,21 @@
       });
 
       if (payload.triadFlow) {
-        cursorY += 26;
+        cursorY += 24;
         ctx.fillStyle = '#ddd4c3';
         ctx.font = '400 22px sans-serif';
-        var flowLines = wrapLines(ctx, payload.triadFlow, w - 170).slice(0, 6);
+        var flowLines = wrapLines(ctx, payload.triadFlow, w - 170).slice(0, 7);
         flowLines.forEach(function (line) {
-          ctx.fillText(line, w / 2, cursorY);
-          cursorY += 34;
+          if (cursorY < h - 108) {
+            ctx.fillText(line, w / 2, cursorY);
+            cursorY += 34;
+          }
         });
       }
 
       ctx.fillStyle = '#7f89a0';
       ctx.font = '500 18px monospace';
-      ctx.fillText('Lưu giữ khoảnh khắc tĩnh tại · Chỉ mang tính chiêm nghiệm', w / 2, h - 64);
+      ctx.fillText('Astraea · Chỉ mang tính chiêm nghiệm nội tâm', w / 2, h - 56);
 
       return canvas;
     });

@@ -258,10 +258,15 @@
     var cycles = 0;
     var intervalId = null;
 
-    function applyPhaseUI() {
+    function syncPhaseClass() {
       orb.className = 'breath-orb';
       if (running) {
         orb.classList.add('phase-' + phases[phaseIdx].key);
+      }
+    }
+
+    function applyCounterUI() {
+      if (running) {
         phaseLabel.textContent = phases[phaseIdx].label;
         timerLabel.textContent = secLeft + ' giây · Chu kỳ #' + (cycles + 1);
       } else {
@@ -271,38 +276,56 @@
       btnToggle.textContent = running ? 'Tạm dừng' : 'Bắt đầu thở';
     }
 
+    function stopBreathing() {
+      running = false;
+      clearInterval(intervalId);
+      intervalId = null;
+      syncPhaseClass();
+      applyCounterUI();
+    }
+
     function tick() {
       secLeft--;
       if (secLeft <= 0) {
         phaseIdx = (phaseIdx + 1) % phases.length;
         if (phaseIdx === 0) cycles++;
         secLeft = phases[phaseIdx].secs;
+        syncPhaseClass();
       }
-      applyPhaseUI();
+      applyCounterUI();
     }
 
     btnToggle.addEventListener('click', function () {
-      running = !running;
       if (running) {
-        phaseIdx = 0;
-        secLeft = phases[0].secs;
-        applyPhaseUI();
-        intervalId = setInterval(tick, 1000);
-      } else {
-        clearInterval(intervalId);
-        intervalId = null;
-        applyPhaseUI();
+        stopBreathing();
+        return;
       }
+      running = true;
+      phaseIdx = 0;
+      secLeft = phases[0].secs;
+      orb.className = 'breath-orb';
+      applyCounterUI();
+      if (typeof root.requestAnimationFrame === 'function') {
+        root.requestAnimationFrame(function () {
+          if (running) syncPhaseClass();
+        });
+      } else {
+        syncPhaseClass();
+      }
+      intervalId = setInterval(tick, 1000);
     });
 
     btnReset.addEventListener('click', function () {
-      running = false;
-      clearInterval(intervalId);
-      intervalId = null;
+      cycles = 0;
       phaseIdx = 0;
       secLeft = phases[0].secs;
-      cycles = 0;
-      applyPhaseUI();
+      stopBreathing();
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden && running) {
+        stopBreathing();
+      }
     });
   }
 

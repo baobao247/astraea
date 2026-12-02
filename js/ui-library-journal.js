@@ -93,15 +93,36 @@
   function initJournal(deps) {
     var statsBox = document.getElementById('journal-stats');
     var listBox = document.getElementById('journal-list');
+    var searchInput = document.getElementById('journal-search');
     var btnExport = document.getElementById('btn-export-json');
     var inputImport = document.getElementById('input-import-json');
     var confirmDialog = document.getElementById('confirm-delete-dialog');
 
     var pendingDeleteId = null;
 
+    function entryMatchesQuery(entry, q) {
+      if (!q) return true;
+      var cardNames = entry.cards.map(function (ref) {
+        var c = app.getCardById(ref.id);
+        return c ? (c.nameVi + ' ' + c.nameEn) : '';
+      }).join(' ');
+      if (entry.clarifier) {
+        var cc = app.getCardById(entry.clarifier.id);
+        if (cc) cardNames += ' ' + cc.nameVi + ' ' + cc.nameEn;
+      }
+      if (entry.shadowCard) {
+        var sc = app.getCardById(entry.shadowCard.id);
+        if (sc) cardNames += ' ' + sc.nameVi + ' ' + sc.nameEn;
+      }
+      var hay = normalizeVi([entry.spreadName, entry.intention, entry.note, entry.mood, entry.moonPhase, cardNames].join(' '));
+      return hay.indexOf(q) !== -1;
+    }
+
     function renderJournal() {
       var entries = app.Storage.loadJournal(app.DECK);
       var stats = app.Storage.computeJournalStats(entries, app.DECK);
+      var q = searchInput ? normalizeVi(searchInput.value.trim()) : '';
+      var filtered = entries.filter(function (entry) { return entryMatchesQuery(entry, q); });
 
       statsBox.replaceChildren();
       var totalMetric = el('div', 'metric-box');
@@ -134,7 +155,12 @@
         return;
       }
 
-      entries.forEach(function (entry) {
+      if (filtered.length === 0) {
+        listBox.appendChild(el('div', 'empty-state', 'Không tìm thấy bản ghi nào khớp từ khóa tìm kiếm.'));
+        return;
+      }
+
+      filtered.forEach(function (entry) {
         var item = el('article', 'journal-item');
         var head = el('div', 'journal-item-head');
 
@@ -193,13 +219,47 @@
         var noteText = el('p', 'meaning-prose', entry.note || '(Chưa có ghi chú cá nhân)');
         item.appendChild(noteText);
 
+        var replayBox = el('div', 'journal-replay-box');
+        replayBox.hidden = true;
+
+        var actRow = el('div', 'ritual-cta-row');
         var editBtn = el('button', 'mini-link-btn', 'Sửa ghi chú');
         editBtn.type = 'button';
-        editBtn.style.alignSelf = 'flex-start';
         editBtn.addEventListener('click', function () {
           openInlineNoteEditor(item, entry, editBtn, noteText);
         });
-        item.appendChild(editBtn);
+
+        var replayBtn = el('button', 'mini-link-btn', 'Xem lại tổng luận');
+        replayBtn.type = 'button';
+        replayBtn.addEventListener('click', function () {
+          var opening = replayBox.hidden;
+          if (opening && replayBox.childElementCount === 0) {
+            var spread = app.getSpreadById(entry.spreadId);
+            var drawnObjs = entry.cards.map(function (ref, i) {
+              return { card: app.getCardById(ref.id), isReversed: ref.isReversed, slotIndex: i };
+            }).filter(function (x) { return Boolean(x.card); });
+            var clObj = entry.clarifier && app.getCardById(entry.clarifier.id)
+              ? { card: app.getCardById(entry.clarifier.id), isReversed: entry.clarifier.isReversed, targetSlot: entry.clarifier.targetSlot }
+              : null;
+            var shObj = entry.shadowCard && app.getCardById(entry.shadowCard.id)
+              ? { card: app.getCardById(entry.shadowCard.id), isReversed: entry.shadowCard.isReversed }
+              : null;
+            var syn = app.Engine.synthesizeThreeCards(drawnObjs, spread, clObj, shObj);
+            if (syn) {
+              replayBox.appendChild(el('p', 'meaning-summary', syn.triadFlow));
+              if (syn.clarifierNote) replayBox.appendChild(el('p', 'meaning-prose', syn.clarifierNote));
+              if (syn.shadowNote) replayBox.appendChild(el('p', 'meaning-prose', syn.shadowNote));
+              replayBox.appendChild(el('p', 'meaning-question', '“' + syn.closingWhisper + '”'));
+            }
+          }
+          replayBox.hidden = !opening;
+          replayBtn.textContent = opening ? 'Thu gọn tổng luận' : 'Xem lại tổng luận';
+        });
+
+        actRow.appendChild(editBtn);
+        actRow.appendChild(replayBtn);
+        item.appendChild(actRow);
+        item.appendChild(replayBox);
 
         listBox.appendChild(item);
       });
@@ -208,9 +268,7 @@
     function openInlineNoteEditor(container, entry, triggerBtn, noteNode) {
       triggerBtn.hidden = true;
       var form = el('form');
-      form.style.display = 'flex';
-      form.style.flexDirection = 'column';
-      form.style.gap = '0.5rem';
+      form.className = 'inline-note-form';
 
       var ta = document.createElement('textarea');
       ta.rows = 3;
@@ -230,7 +288,7 @@
       form.appendChild(row);
 
       cancelBtn.addEventListener('click', function () {
-        form.remove();
+        container.replaceChild(noteNode, form);
         triggerBtn.hidden = false;
       });
       form.addEventListener('submit', function (e) {
@@ -238,7 +296,11 @@
         var updated = app.Storage.updateReadingNote(entry.id, ta.value, entry.mood, app.DECK);
         if (updated) {
           deps.showToast('Đã cập nhật ghi chú.');
-          renderJournal();
+          if (searchInput) {
+      searchInput.addEventListener('input', renderJournal);
+    }
+
+    renderJournal();
         }
       });
 
@@ -252,7 +314,11 @@
       if (val === 'confirm' && pendingDeleteId) {
         app.Storage.deleteReading(pendingDeleteId, app.DECK);
         deps.showToast('Đã xóa bản ghi khỏi Nhật Ký.');
-        renderJournal();
+        if (searchInput) {
+      searchInput.addEventListener('input', renderJournal);
+    }
+
+    renderJournal();
       }
       pendingDeleteId = null;
     });
@@ -298,11 +364,19 @@
           return Date.parse(b.createdAt) - Date.parse(a.createdAt);
         });
         app.Storage.persistJournal(current);
-        renderJournal();
+        if (searchInput) {
+      searchInput.addEventListener('input', renderJournal);
+    }
+
+    renderJournal();
         deps.showToast('Đã nhập thêm ' + added + ' bản ghi vào Nhật Ký.');
       };
       reader.readAsText(file);
     });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', renderJournal);
+    }
 
     renderJournal();
     return { renderJournal: renderJournal };

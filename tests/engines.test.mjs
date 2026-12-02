@@ -53,6 +53,12 @@ test('cutDeck preserves all 78 cards cleanly without loss or duplicates', () => 
   assert.equal(cut.length, 78);
   assert.equal(new Set(cut.map((c) => c.id)).size, 78);
   assert.notEqual(cut[0].id, DECK[0].id);
+
+  // preserveOrder keeps the cut deck sequence intact for Mode 1 & Mode 2
+  const fanSession = Engine.createFanSession(cut, 'timeline', false, null, true);
+  assert.equal(fanSession.fanSlots[0].card.id, cut[0].id);
+  const pileSession = Engine.createPileSession(cut, 'timeline', false, null, true);
+  assert.equal(pileSession.piles[0][0].card.id, cut[0].id);
 });
 
 test('Mode 2 (3 Piles) splits into 3 disjoint piles (9 unique cards) + valid Clarifier', () => {

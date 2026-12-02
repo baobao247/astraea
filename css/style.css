@@ -170,16 +170,71 @@ button {
   line-height: 1.1;
 }
 
-.beta-badge {
+.header-moon-pill,
+.count-pill {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 0.16rem 0.48rem;
+  padding: 0.18rem 0.56rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-hairline);
   color: var(--accent-gold);
   background: rgba(212, 175, 106, 0.09);
+}
+
+html[data-reading-size="large"] .meaning-prose,
+html[data-reading-size="large"] .meaning-summary,
+html[data-reading-size="large"] .meaning-question,
+html[data-reading-size="large"] .synthesis-block p {
+  font-size: 1.05rem;
+  line-height: 1.72;
+}
+
+.section-head--flush {
+  margin-bottom: 0;
+}
+
+.guide-heading {
+  font-size: 1.45rem;
+  margin-bottom: 0.8rem;
+}
+
+.journal-toolbar {
+  display: flex;
+  margin-bottom: var(--space-4);
+}
+
+.journal-replay-box {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: rgba(23, 32, 56, 0.52);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.inline-note-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dialog-field-gap {
+  margin-bottom: 1rem;
+}
+
+.dialog-actions-flush {
+  padding-left: 0;
+  padding-right: 0;
+  padding-bottom: 0;
+  margin-top: 1.25rem;
+}
+
+.confirm-copy {
+  margin: 0;
+  color: var(--text-secondary);
 }
 
 .toolbar-actions {

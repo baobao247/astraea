@@ -1,14 +1,20 @@
-# Changelog — Astraea · Tarot (Local Beta)
+# Changelog — Astraea
+
+## v1.0.0 (2026-12-02)
+- **Phát hành chính thức dưới tên Astraea** (`https://baobao247.github.io/astraea/`), loại bỏ nhãn Beta, bổ sung `.nojekyll`, `README.md`, `LICENSE`, OpenGraph/Twitter/JSON-LD SEO và đồng bộ liên kết `← in4` giữa local và GitHub Pages.
+- **Sửa triệt để các lỗi ẩn sau kiểm tra toàn dự án**:
+  - Sửa lỗi mất ghi chú khi bấm `Hủy` trong trình sửa ghi chú Nhật Ký.
+  - Giữ nguyên thứ tự bộ bài đã xào nhiều nhịp & cắt vật lý (`preserveOrder`) khi trải quạt 78 lá hoặc chia 3 tụ.
+  - Ngăn việc dựng lại DOM khi thêm `+1 Clarifier` hoặc `Lá Đáy Bộ Bài`, đồng thời hủy timer lật bài khi `Trải ván mới`.
+  - Sửa nhịp chuyển động vòng thở 4–4–6 để CSS transition chạy mượt không bị reset mỗi giây và tự dừng khi ẩn tab.
+  - Mở rộng khung xuất ảnh Keepsake PNG (`1080×1680`) tránh chồng chữ ở chân thẻ khi có đủ Ý niệm + Clarifier + Shadow Card.
+  - Loại bỏ toàn bộ `style` inline khỏi `index.html`.
+- **Nâng cấp trải nghiệm đọc & chiêm nghiệm**:
+  - Hiển thị trực tiếp **Pha Mặt Trăng hôm nay** trên thanh tiêu đề và bổ sung nút **Cỡ chữ: Vừa / Lớn** lưu theo tùy chọn người dùng.
+  - Bổ sung thanh **tìm kiếm Nhật Ký**, tính năng **Xem lại tổng luận** cho từng bản ghi đã lưu, và hỗ trợ **Web Share API**.
 
 ## v0.2.0-beta (2026-12-01)
-- **Sửa lỗi ảnh & Service Worker**: Cập nhật `sw.js` (`astraea-tarot-v2-beta`) tự động warm-cache toàn bộ 78 lá bài theo từng cụm nhỏ, kiểm tra đúng MIME ảnh trước khi lưu cache, tránh trả về `undefined` khi mạng nghẽn, và bổ sung `createResilientCardImg` tự thử tải lại khi gặp lỗi mạng tạm thời.
-- **Sửa lỗi 3D lật bài & cuộn quạt bài**: Chuyển cơ chế lật sang bật lớp `.is-flipped` trực tiếp trên phần tử DOM hiện có để hiệu ứng xoay 3D mượt mà; giữ nguyên vị trí cuộn quạt bài và căn giữa 78 lá khi mới trải.
-- **Chiều sâu Tarot tự nhiên hơn**:
-  - Bổ sung nghi thức **Xào thêm nhịp** & **Cắt bộ bài (`cutDeck`)** trước khi trải quạt hoặc chia 3 tụ.
-  - Bổ sung **Lá Đáy Bộ Bài (Shadow Card)** — dòng chảy nền ẩn dưới trải bài, song hành cùng **+1 Lá Bổ Sung (Clarifier)**.
-  - Bổ sung giải nghĩa đa ngữ cảnh (**Tổng quan · Tình cảm · Công việc · Nội tâm**) và **4 Lăng Kính Lá Ngược** cho trọn bộ **78/78 lá bài**.
-  - Nâng cấp Tổng Luận 3 Lá với **Hành trình Kẻ Khờ**, **Bộ bài chiếm ưu thế**, **Nhịp Số Học** và **Lá Hoàng Gia**.
-  - Thêm 2 trải bài mới (*Chữa Lành* & *Quyết Định*), nút **Sao chép tóm tắt**, Cẩm nang Tarot dạng `<details>` accordion trong Thư Viện, và `<meta http-equiv="Content-Security-Policy">`.
+- Sửa warm-cache Service Worker cho 78 lá, thêm `createResilientCardImg`, sửa lỗi lật 3D và giữ vị trí cuộn quạt bài, bổ sung cắt bộ bài, Lá Đáy Bộ Bài, giải nghĩa đa ngữ cảnh 78 lá, 4 Lăng Kính Lá Ngược, Cẩm nang Tarot `<details>` accordion và CSP.
 
 ## v0.1.0-beta (2026-12-01)
 - Khởi tạo bản Beta cục bộ với trọn bộ 78 tranh gốc Rider-Waite-Smith 1909, 2 chế độ chọn bài, +1 Clarifier, tiện ích vũ trụ và Nhật Ký cục bộ.

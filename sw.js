@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'astraea-tarot-v2.1-beta';
+const CACHE_NAME = 'astraea-v1.0.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -23,8 +23,8 @@ const CORE_ASSETS = [
   './js/cosmos-canvas.js',
   './js/sound-ambient.js',
   './js/keepsake-export.js',
-  './js/ui-card-view.js?v=0.2.0-beta.2',
-  './js/ui-reading.js?v=0.2.0-beta.2',
+  './js/ui-card-view.js',
+  './js/ui-reading.js',
   './js/ui-utilities.js',
   './js/ui-library-journal.js',
   './js/app.js'
@@ -67,9 +67,7 @@ async function warmCacheCardsInBatches(cache) {
         if (isCacheableResponse(absUrl, res)) {
           await cache.put(relUrl, res.clone());
         }
-      } catch (_) {
-        // Gentle best-effort warm cache; live fetch handles retries
-      }
+      } catch (_) {}
     }));
   }
 }
@@ -94,7 +92,6 @@ self.addEventListener('activate', function (event) {
       })
       .then(function () { return self.clients.claim(); })
       .then(function () {
-        // Warm cache all 78 cards gently without blocking activation
         caches.open(CACHE_NAME).then(warmCacheCardsInBatches).catch(function () {});
       })
   );

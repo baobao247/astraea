@@ -81,6 +81,7 @@
       savedCurrent: false,
       uprightPreviewMap: {},
       shuffleTimer: null,
+      flipTimers: [],
       domRefs: { slotsWrap: null, meaningWrap: null, fanInstruction: null, fanButtons: [] }
     };
 
@@ -98,11 +99,17 @@
       if (state.phase !== 'idle') resetReading();
     }
 
+    function clearFlipTimers() {
+      state.flipTimers.forEach(function (t) { clearTimeout(t); });
+      state.flipTimers = [];
+    }
+
     function resetReading() {
       if (state.shuffleTimer) {
         clearTimeout(state.shuffleTimer);
         state.shuffleTimer = null;
       }
+      clearFlipTimers();
       state.phase = 'idle';
       state.shuffleCount = 0;
       state.hasCut = false;
@@ -121,8 +128,8 @@
       var allowRev = toggleReversed.checked;
       var deck = state.preparedDeck || app.Engine.cryptoShuffle(app.DECK);
       state.session = state.mode === 'piles'
-        ? app.Engine.createPileSession(deck, state.spreadId, allowRev)
-        : app.Engine.createFanSession(deck, state.spreadId, allowRev);
+        ? app.Engine.createPileSession(deck, state.spreadId, allowRev, null, true)
+        : app.Engine.createFanSession(deck, state.spreadId, allowRev, null, true);
       state.phase = 'picking';
       btnShuffle.textContent = 'Xào lại bộ bài';
       renderFullStage();
@@ -266,6 +273,7 @@
 
     function flipAllMainCards() {
       if (!state.session || !state.domRefs.slotsWrap) return;
+      clearFlipTimers();
       var changed = false;
       var slotNodes = state.domRefs.slotsWrap.children;
 
@@ -276,11 +284,12 @@
           var slotEl = slotNodes[idx];
           var btn = slotEl ? slotEl.querySelector('.tarot-card-flipper') : null;
           if (btn) {
-            setTimeout(function () {
+            var timer = setTimeout(function () {
               btn.classList.add('is-flipped');
               btn.setAttribute('aria-label', item.card.nameVi + (item.isReversed ? ' (Lá Ngược)' : ' (Lá Xuôi)') + ' — bấm để xem chi tiết');
               attachCaptionToSlot(slotEl, item, idx);
             }, idx * 140);
+            state.flipTimers.push(timer);
           }
         }
       });
@@ -288,7 +297,8 @@
       if (changed && app.Sound) {
         app.Sound.playFlipBowl(state.session.drawn[0].card.element);
       }
-      setTimeout(refreshReadingDetails, 180);
+      var doneTimer = setTimeout(refreshReadingDetails, 340);
+      state.flipTimers.push(doneTimer);
     }
 
     function handleDrawClarifier(targetSlot) {
@@ -298,7 +308,16 @@
       clarifier.revealed = true;
       if (app.Sound) app.Sound.playFlipBowl(clarifier.card.element);
       deps.showToast('Đã rút thêm 1 lá thông điệp bổ sung.');
-      refreshSlotsOnly(app.getSpreadById(state.spreadId));
+      var spread = app.getSpreadById(state.spreadId);
+      if (state.domRefs.slotsWrap) {
+        var clHint = typeof clarifier.targetSlot === 'number'
+          ? ('Làm rõ thêm cho: ' + spread.positions[clarifier.targetSlot].label)
+          : 'Thông điệp bổ sung cho cả trải bài';
+        var node = buildCardSlotNode(clarifier, 3, 'Lá Bổ Sung (+1)', clHint, 'is-clarifier-slot');
+        var shadowNode = state.domRefs.slotsWrap.querySelector('.is-shadow-slot');
+        if (shadowNode) state.domRefs.slotsWrap.insertBefore(node, shadowNode);
+        else state.domRefs.slotsWrap.appendChild(node);
+      }
       refreshReadingDetails();
     }
 
@@ -308,7 +327,11 @@
       if (!shadow) return;
       if (app.Sound) app.Sound.playFlipBowl(shadow.card.element);
       deps.showToast('Đã lật Lá Đáy Bộ Bài (Năng lượng nền ẩn).');
-      refreshSlotsOnly(app.getSpreadById(state.spreadId));
+      if (state.domRefs.slotsWrap) {
+        state.domRefs.slotsWrap.appendChild(
+          buildCardSlotNode(shadow, 'shadow', 'Lá Đáy Bộ Bài', 'Năng lượng nền ẩn dưới trải bài', 'is-shadow-slot')
+        );
+      }
       refreshReadingDetails();
     }
 
@@ -598,6 +621,23 @@
               .then(function () { deps.showToast('Đã sao chép tóm tắt trải bài vào bộ nhớ tạm.'); })
               .catch(function () { deps.showToast('Không thể sao chép tự động trên trình duyệt này.'); });
           },
+          onShare: (root.navigator && typeof root.navigator.share === 'function')
+            ? function () {
+                var moon = app.Cosmic.getMoonPhase(new Date());
+                var text = app.Engine.formatPlainTextSummary({
+                  spreadName: spread.name,
+                  positions: spread.positions,
+                  dateLabel: new Date().toLocaleDateString('vi-VN'),
+                  moonName: moon.name + ' (' + moon.illumination + '%)',
+                  intention: app.Storage.cleanText(intentionInput.value, 200),
+                  drawn: state.session.drawn,
+                  clarifier: state.session.clarifier,
+                  shadowCard: state.session.shadowCard,
+                  synthesis: syn
+                });
+                root.navigator.share({ title: 'Astraea · ' + spread.name, text: text }).catch(function () {});
+              }
+            : null,
           onExportPng: function (btnPng) {
             var moon = app.Cosmic.getMoonPhase(new Date());
             btnPng.disabled = true;

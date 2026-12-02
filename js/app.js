@@ -160,7 +160,17 @@
     return switchTab;
   }
 
+  function wireHubBackLink() {
+    var hubLink = document.getElementById('hub-back-link');
+    if (!hubLink) return;
+    var proto = root.location && root.location.protocol;
+    var host = root.location && root.location.hostname;
+    var isLocal = proto === 'file:' || host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
+    hubLink.href = isLocal ? '../in4/index.html' : 'https://baobao247.github.io/in4/';
+  }
+
   function bootstrap() {
+    wireHubBackLink();
     installDialogLightDismissFallback();
     var showToast = createToastManager();
     var openInspector = createInspectorController();
@@ -169,6 +179,30 @@
     var prefs = app.Storage.loadPrefs();
     var cosmos = app.CosmosCanvas.create(document.getElementById('cosmos-canvas'));
     cosmos.setPaused(prefs.motionPaused);
+
+    var moonPill = document.getElementById('header-moon-pill');
+    if (moonPill && app.Cosmic) {
+      var moon = app.Cosmic.getMoonPhase(new Date());
+      moonPill.textContent = moon.name + ' · ' + moon.illumination + '%';
+    }
+
+    var btnTextSize = document.getElementById('btn-toggle-text-size');
+    var labelTextSize = document.getElementById('text-size-label');
+    function syncReadingSize(isLarge) {
+      document.documentElement.dataset.readingSize = isLarge ? 'large' : 'normal';
+      if (btnTextSize) btnTextSize.setAttribute('aria-pressed', String(isLarge));
+      if (labelTextSize) labelTextSize.textContent = isLarge ? 'Cỡ chữ: Lớn' : 'Cỡ chữ: Vừa';
+    }
+    syncReadingSize(prefs.readingSize === 'large');
+    if (btnTextSize) {
+      btnTextSize.addEventListener('click', function () {
+        var nextLarge = document.documentElement.dataset.readingSize !== 'large';
+        syncReadingSize(nextLarge);
+        var p = app.Storage.loadPrefs();
+        p.readingSize = nextLarge ? 'large' : 'normal';
+        app.Storage.savePrefs(p);
+      });
+    }
 
     var btnMotion = document.getElementById('btn-toggle-motion');
     var labelMotion = document.getElementById('motion-btn-label');

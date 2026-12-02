@@ -192,6 +192,12 @@
 
     foot.appendChild(btnSave);
     foot.appendChild(btnCopy);
+    if (typeof actionsConfig.onShare === 'function') {
+      var btnShare = el('button', 'btn', 'Chia sẻ');
+      btnShare.type = 'button';
+      btnShare.addEventListener('click', actionsConfig.onShare);
+      foot.appendChild(btnShare);
+    }
     foot.appendChild(btnPng);
     synBox.appendChild(foot);
     return synBox;

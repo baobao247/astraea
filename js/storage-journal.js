@@ -269,7 +269,7 @@
   }
 
   function loadPrefs() {
-    var defaults = { sound: false, motionPaused: false, allowReversed: true };
+    var defaults = { sound: false, motionPaused: false, allowReversed: true, readingSize: 'normal' };
     var raw = safeGet(KEYS.prefs);
     if (!raw) return defaults;
     try {
@@ -277,7 +277,8 @@
       return {
         sound: Boolean(obj.sound),
         motionPaused: Boolean(obj.motionPaused),
-        allowReversed: obj.allowReversed === undefined ? true : Boolean(obj.allowReversed)
+        allowReversed: obj.allowReversed === undefined ? true : Boolean(obj.allowReversed),
+        readingSize: obj.readingSize === 'large' ? 'large' : 'normal'
       };
     } catch (_) {
       return defaults;
@@ -288,7 +289,8 @@
     safeSet(KEYS.prefs, JSON.stringify({
       sound: Boolean(prefs.sound),
       motionPaused: Boolean(prefs.motionPaused),
-      allowReversed: Boolean(prefs.allowReversed)
+      allowReversed: Boolean(prefs.allowReversed),
+      readingSize: prefs.readingSize === 'large' ? 'large' : 'normal'
     }));
   }
 
